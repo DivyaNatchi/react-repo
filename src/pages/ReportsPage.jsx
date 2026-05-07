@@ -1,4 +1,4 @@
-import ReportsList from '../components/ReportsList.jsx';
+import ReportsList from '../components/ReportsList';
 
 export default function ReportsPage() {
   return (

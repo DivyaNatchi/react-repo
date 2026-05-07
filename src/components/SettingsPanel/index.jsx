@@ -1,3 +1,5 @@
+import './styles.scss';
+
 const settings = [
   'React entry point configured',
   'Vite output set to dist',

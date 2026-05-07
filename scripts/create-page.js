@@ -52,10 +52,15 @@ const pageLabel = toLabel(baseName);
 const pageId = toId(baseName);
 const pagesDir = path.join(process.cwd(), 'src', 'pages');
 const pagePath = path.join(pagesDir, `${pageName}.jsx`);
+const stylePath = path.join(pagesDir, `${pageName}.scss`);
 const appPath = path.join(process.cwd(), 'src', 'App.jsx');
 
 if (existsSync(pagePath)) {
   fail(`Page already exists: src/pages/${pageName}.jsx`);
+}
+
+if (existsSync(stylePath)) {
+  fail(`Page stylesheet already exists: src/pages/${pageName}.scss`);
 }
 
 if (!existsSync(appPath)) {
@@ -66,13 +71,24 @@ mkdirSync(pagesDir, { recursive: true });
 
 writeFileSync(
   pagePath,
-  `export default function ${pageName}() {
+  `import './${pageName}.scss';
+
+export default function ${pageName}() {
   return (
-    <section className="page-section">
+    <section className="page-section ${pageId}-page">
       <h2>${pageLabel}</h2>
       <p>Update this page with real content.</p>
     </section>
   );
+}
+`,
+  'utf8'
+);
+
+writeFileSync(
+  stylePath,
+  `.${pageId}-page {
+  // Add ${pageLabel} page-specific styles here.
 }
 `,
   'utf8'
@@ -107,4 +123,5 @@ if (!appSource.includes(pageEntry)) {
 writeFileSync(appPath, appSource, 'utf8');
 
 console.log(`Created src/pages/${pageName}.jsx`);
+console.log(`Created src/pages/${pageName}.scss`);
 console.log(`Connected ${pageName} in src/App.jsx`);

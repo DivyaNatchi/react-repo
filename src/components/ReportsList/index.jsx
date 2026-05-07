@@ -1,3 +1,5 @@
+import './styles.scss';
+
 const reports = [
   { name: 'Site readiness', status: 'Ready' },
   { name: 'Pipeline build', status: 'Configured' },

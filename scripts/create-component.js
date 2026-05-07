@@ -29,19 +29,23 @@ if (!componentName) {
 }
 
 const componentsDir = path.join(process.cwd(), 'src', 'components');
-const filePath = path.join(componentsDir, `${componentName}.jsx`);
+const componentDir = path.join(componentsDir, componentName);
+const filePath = path.join(componentDir, 'index.jsx');
+const stylePath = path.join(componentDir, 'styles.scss');
 
-if (existsSync(filePath)) {
-  fail(`Component already exists: src/components/${componentName}.jsx`);
+if (existsSync(componentDir)) {
+  fail(`Component folder already exists: src/components/${componentName}`);
 }
 
-mkdirSync(componentsDir, { recursive: true });
+mkdirSync(componentDir, { recursive: true });
 
 writeFileSync(
   filePath,
-  `export default function ${componentName}() {
+  `import './styles.scss';
+
+export default function ${componentName}() {
   return (
-    <section className="page-section">
+    <section className="${componentName}">
       <h2>${componentName}</h2>
       <p>Update this component with real content.</p>
     </section>
@@ -51,4 +55,17 @@ writeFileSync(
   'utf8'
 );
 
-console.log(`Created src/components/${componentName}.jsx`);
+writeFileSync(
+  stylePath,
+  `.${componentName} {
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  padding: 16px;
+  background: var(--app-soft-bg);
+}
+`,
+  'utf8'
+);
+
+console.log(`Created src/components/${componentName}/index.jsx`);
+console.log(`Created src/components/${componentName}/styles.scss`);

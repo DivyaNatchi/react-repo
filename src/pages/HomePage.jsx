@@ -1,4 +1,5 @@
-import HomeSummary from '../components/HomeSummary.jsx';
+import HomeSummary from '../components/HomeSummary';
+import CardList from '../components/CardList';
 
 export default function HomePage() {
   return (
@@ -9,6 +10,7 @@ export default function HomePage() {
         for SharePoint deployment.
       </p>
       <HomeSummary />
+      <CardList />
     </section>
   );
 }

@@ -1,3 +1,5 @@
+import './styles.scss';
+
 export default function HomeSummary() {
   return (
     <div className="info-grid">
