@@ -26,7 +26,7 @@ steps:
 
 - task: ArchiveFiles@2
   inputs:
-    rootFolderOrFile: '$(build.sourcesDirectory)'
+    rootFolderOrFile: '$(build.sourcesDirectory)/dist'
     includeRootFolder: false
 - script: pwd
   displayName: 'echo $(build.sourcesDirectory)'
@@ -36,5 +36,5 @@ steps:
   inputs:
     scriptSource: 'filePath'
     scriptPath: '/home/appadmin/myagent/c.py'
-    arguments: '$(build.sourcesDirectory)/ projects/QFZ-sharepoint-frontend/'
+    arguments: '$(build.sourcesDirectory)/dist/ projects/QFZ-sharepoint-frontend/'
     pythonInterpreter: 'python3'
