@@ -4,13 +4,13 @@ export default function HomeSummary() {
       <article className="info-card">
         <span className="info-label">Build</span>
         <strong>Vite</strong>
-        <p>Fast local development and production.</p>
+        <p>Fast local development and production output in the dist folder.</p>
       </article>
 
       <article className="info-card">
         <span className="info-label">Deploy</span>
         <strong>Azure DevOps</strong>
-        <p>The existing Dev.</p>
+        <p>The existing Python deployment step remains part of the pipeline.</p>
       </article>
     </div>
   );

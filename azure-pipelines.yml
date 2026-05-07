@@ -8,6 +8,9 @@ trigger:
 
 pool: Default
 
+variables:
+  appDirectory: 'demo/react-vite-sample'
+
 steps:
 - task: NodeTool@0
   inputs:
@@ -18,15 +21,17 @@ steps:
     node --version
     npm --version
     npm ci --cache "$(Agent.TempDirectory)/npm-cache"
+  workingDirectory: '$(build.sourcesDirectory)/$(appDirectory)'
   displayName: 'Install frontend dependencies'
 
 - script: |
     npm run build
+  workingDirectory: '$(build.sourcesDirectory)/$(appDirectory)'
   displayName: 'Build React app'
 
 - task: ArchiveFiles@2
   inputs:
-    rootFolderOrFile: '$(build.sourcesDirectory)/dist'
+    rootFolderOrFile: '$(build.sourcesDirectory)/$(appDirectory)/dist'
     includeRootFolder: false
 - script: pwd
   displayName: 'echo $(build.sourcesDirectory)'
@@ -36,5 +41,5 @@ steps:
   inputs:
     scriptSource: 'filePath'
     scriptPath: '/home/appadmin/myagent/c.py'
-    arguments: '$(build.sourcesDirectory)/dist/ projects/QFZ-sharepoint-frontend/'
+    arguments: '$(build.sourcesDirectory)/$(appDirectory)/dist/ projects/QFZ-sharepoint-frontend/'
     pythonInterpreter: 'python3'

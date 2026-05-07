@@ -1,7 +1,7 @@
 const settings = [
-  'list One',
-  'List Two',
-  'List Three',
+  'React entry point configured',
+  'Vite output set to dist',
+  'Azure pipeline build step added'
 ];
 
 export default function SettingsPanel() {
