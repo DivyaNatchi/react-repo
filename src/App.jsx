@@ -21,8 +21,8 @@ export default function App() {
     <main className="app-shell">
       <header className="app-header">
         <div>
-          <p className="eyebrow">QFZ</p>
-          <h1>Frontend Demo</h1>
+          <p className="eyebrow">QFZ project</p>
+          <h1>Frontend Task</h1>
         </div>
 
         <nav className="nav-tabs" aria-label="Main navigation">

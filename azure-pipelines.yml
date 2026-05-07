@@ -1,6 +1,4 @@
-# Real project pipeline.
-# Deploys the real app to /projects/QFZ-sharepoint-frontend/.
-# If the real app package.json is not present yet, this pipeline exits cleanly.
+# Builds and deploys the real project root to /projects/QFZ-sharepoint-frontend/.
 
 trigger:
 - main
@@ -10,21 +8,9 @@ pool: Default
 variables:
   appDirectory: '.'
   deployDirectory: 'projects/QFZ-sharepoint-frontend/'
-  shouldBuild: 'false'
 
 steps:
-- script: |
-    if [ -f "$(build.sourcesDirectory)/$(appDirectory)/package.json" ]; then
-      echo "Real project package.json found."
-      echo "##vso[task.setvariable variable=shouldBuild]true"
-    else
-      echo "Real project package.json not found. Skipping real project build."
-      echo "##vso[task.setvariable variable=shouldBuild]false"
-    fi
-  displayName: 'Check real project'
-
 - task: NodeTool@0
-  condition: eq(variables.shouldBuild, 'true')
   inputs:
     versionSpec: '20.x'
   displayName: 'Use Node.js'
@@ -32,35 +18,28 @@ steps:
 - script: |
     node --version
     npm --version
+  displayName: 'Show Node and npm versions'
+
+- script: |
     npm ci --cache "$(Agent.TempDirectory)/npm-cache"
-  condition: eq(variables.shouldBuild, 'true')
   workingDirectory: '$(build.sourcesDirectory)/$(appDirectory)'
-  displayName: 'Install real project dependencies'
+  displayName: 'Install frontend dependencies'
 
 - script: |
     npm run build
-  condition: eq(variables.shouldBuild, 'true')
   workingDirectory: '$(build.sourcesDirectory)/$(appDirectory)'
-  displayName: 'Build real project'
+  displayName: 'Build React app'
 
 - task: ArchiveFiles@2
-  condition: eq(variables.shouldBuild, 'true')
   inputs:
     rootFolderOrFile: '$(build.sourcesDirectory)/$(appDirectory)/dist'
     includeRootFolder: false
-
-- script: pwd
-  condition: eq(variables.shouldBuild, 'true')
-  displayName: 'echo $(build.sourcesDirectory)'
-
-- script: pwd
-  condition: eq(variables.shouldBuild, 'true')
-  displayName: 'Source'
+  displayName: 'Archive build'
 
 - task: PythonScript@0
-  condition: eq(variables.shouldBuild, 'true')
   inputs:
     scriptSource: 'filePath'
     scriptPath: '/home/appadmin/myagent/c.py'
     arguments: '$(build.sourcesDirectory)/$(appDirectory)/dist/ $(deployDirectory)'
     pythonInterpreter: 'python3'
+  displayName: 'Deploy React app'

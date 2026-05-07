@@ -2,12 +2,6 @@
 
 This guide is for the real React + Vite project at the repository root.
 
-The demo guide is separate:
-
-```text
-demo/react-vite-sample/DEVELOPER_GUIDE.md
-```
-
 ## 1. Create a branch
 
 Create a branch before changing code.
@@ -81,13 +75,23 @@ index.html -> src/main.jsx -> src/App.jsx -> page -> component
 
 ## 4. Create a component
 
-Create components inside:
+Use the generator:
 
-```text
-src/components/
+```bash
+npm run create:component StatusCard
 ```
 
-Example:
+It creates:
+
+```text
+src/components/StatusCard.jsx
+```
+
+Then import it into the page where it is needed.
+
+You can also create components manually inside `src/components/`.
+
+Manual example:
 
 ```jsx
 export default function StatusCard() {
@@ -136,13 +140,27 @@ export default function HomePage() {
 
 ## 6. Add a new page
 
-Create:
+Use the generator:
+
+```bash
+npm run create:page About
+```
+
+It creates:
 
 ```text
 src/pages/AboutPage.jsx
 ```
 
-Example:
+It also updates `src/App.jsx` automatically by adding:
+
+```jsx
+import AboutPage from './pages/AboutPage.jsx';
+```
+
+and adding the page to the `pages` array.
+
+Manual example:
 
 ```jsx
 export default function AboutPage() {
@@ -242,15 +260,9 @@ The real project pipeline deploys to:
 https://applabhtml.z6.web.core.windows.net/projects/QFZ-sharepoint-frontend/
 ```
 
-## 10. Demo note
+## 10. Project files
 
-Demo changes should stay inside:
-
-```text
-demo/react-vite-sample/
-```
-
-Real project changes should stay in the root project files:
+Real project changes should stay in:
 
 ```text
 src/
@@ -258,6 +270,3 @@ index.html
 package.json
 vite.config.js
 ```
-
-Keep demo and real project changes in separate commits unless a change
-intentionally affects both.
