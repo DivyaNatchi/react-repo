@@ -14,10 +14,14 @@ steps:
     versionSpec: '20.x'
   displayName: 'Use Node.js'
 
-- script: npm install
+- script: |
+    node --version
+    npm --version
+    npm ci --cache "$(Agent.TempDirectory)/npm-cache"
   displayName: 'Install frontend dependencies'
 
-- script: npm run build
+- script: |
+    npm run build
   displayName: 'Build React app'
 
 - task: ArchiveFiles@2
