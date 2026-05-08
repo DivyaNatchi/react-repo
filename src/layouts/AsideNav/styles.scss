@@ -1,0 +1,28 @@
+.aside-nav {
+  width: $sidebar-width;
+  background: $sidebar-bg;
+  border-right: 1px solid $border-color;
+  flex-shrink: 0;
+  overflow-y: auto;
+
+  .nav-item {
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $text-dark;
+    cursor: pointer;
+    transition: background 0.15s;
+    width: 100%;
+    text-align: left;
+
+    .nav-icon { color: $text-muted; font-size: 1.05rem; width: 22px; }
+
+    &:hover { background: rgba($primary, 0.06); }
+
+    &.active {
+      background: $card-bg;
+      box-shadow: $shadow-md;
+      .nav-icon { color: $primary; }
+    }
+  }
+}

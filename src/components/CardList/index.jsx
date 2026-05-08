@@ -2,11 +2,11 @@ import './styles.scss';
 
 export default function CardList() {
   return (
-    <section className="section">
-      <div className="container">
-        <h2>CardList</h2>
-        <div className="card">
-          <div className="card-body">
+    <section className="card-list">
+      <div className="card-list__container">
+        <h2 className="card-list__title">CardList</h2>
+        <div className="card-list__card card">
+          <div className="card-list__body card-body">
             <p>Update this component with real content.</p>
           </div>
         </div>

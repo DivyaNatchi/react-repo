@@ -1,45 +1,47 @@
-import { useMemo, useState } from 'react';
-import HomePage from './pages/HomePage.jsx';
-import ReportsPage from './pages/ReportsPage.jsx';
-import SettingsPage from './pages/SettingsPage.jsx';
+import { useState } from 'react';
+import MainLayout from './layouts/MainLayout';
+import HomePage from './pages/HomePage';
+import EmployeeDirectoryPage from './pages/EmployeeDirectoryPage';
+import TrainingPage from './pages/TrainingPage';
+import DiscountsPage from './pages/DiscountsPage';
+import UpcomingEventsSection from './components/UpcomingEventsSection';
+import ApplicationsSection from './components/ApplicationsSection';
+import StaffDirectorySection from './components/StaffDirectorySection';
+import ReportIssueSection from './components/ReportIssueSection';
+import UsefulContactsSection from './components/UsefulContactsSection';
 
-const pages = [
-  { id: 'home', label: 'Home', component: HomePage },
-  { id: 'reports', label: 'Reports', component: ReportsPage },
-  { id: 'settings', label: 'Settings', component: SettingsPage }
-];
+const pageMap = {
+  home:      { component: HomePage,              hasRightSidebar: true },
+  directory: { component: EmployeeDirectoryPage,  hasRightSidebar: false },
+  training:  { component: TrainingPage,           hasRightSidebar: false },
+  discounts: { component: DiscountsPage,          hasRightSidebar: false },
+};
+
+function HomeRightSidebar() {
+  return (
+    <>
+      <UpcomingEventsSection />
+      <ApplicationsSection />
+      <StaffDirectorySection />
+      <ReportIssueSection />
+      <UsefulContactsSection />
+    </>
+  );
+}
 
 export default function App() {
   const [activePage, setActivePage] = useState('home');
 
-  const CurrentPage = useMemo(
-    () => pages.find((page) => page.id === activePage)?.component ?? HomePage,
-    [activePage]
-  );
+  const page = pageMap[activePage] ?? pageMap.home;
+  const PageComponent = page.component;
 
   return (
-    <main className="app-shell">
-      <header className="app-header">
-        <div>
-          <p className="eyebrow">QFZ project</p>
-          <h1>Frontend Task</h1>
-        </div>
-
-        <nav className="nav-tabs" aria-label="Main navigation">
-          {pages.map((page) => (
-            <button
-              key={page.id}
-              type="button"
-              className={page.id === activePage ? 'active' : ''}
-              onClick={() => setActivePage(page.id)}
-            >
-              {page.label}
-            </button>
-          ))}
-        </nav>
-      </header>
-
-      <CurrentPage />
-    </main>
+    <MainLayout
+      activePage={activePage}
+      onNavigate={setActivePage}
+      rightSidebar={page.hasRightSidebar ? <HomeRightSidebar /> : null}
+    >
+      <PageComponent />
+    </MainLayout>
   );
 }

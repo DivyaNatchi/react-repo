@@ -267,9 +267,31 @@ $body-bg: #f8fafc;
 Component-specific styles should stay beside the component:
 
 ```text
-src/components/Header.jsx
-src/components/Header.scss
+src/components/Header/
+  index.jsx
+  styles.scss
 ```
+
+Use a scoped root class plus nested element classes:
+
+```jsx
+<section className="card-list">
+  <h2 className="card-list__title">Cards</h2>
+</section>
+```
+
+```scss
+.card-list {
+  &__title {
+    margin-bottom: 8px;
+  }
+}
+```
+
+Do not create a class for every element by default. Add classes when you need
+component-specific styling, testing hooks, or clearer structure. For simple
+layout or standard UI, Bootstrap classes like `container`, `row`, `card`, and
+`btn` are fine.
 
 Page-specific styles should stay beside the page:
 

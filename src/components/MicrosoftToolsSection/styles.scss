@@ -1,0 +1,25 @@
+.ms-tools-section {
+  background: $card-bg;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+.ms-tool-item {
+  border-radius: $radius-sm;
+  text-decoration: none;
+  color: $text-dark;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  transition: background 0.15s;
+
+  &:hover { background: $body-bg; color: $text-dark; }
+
+  .tool-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-sm;
+    background: $body-bg;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+}

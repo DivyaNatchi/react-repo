@@ -1,0 +1,30 @@
+.welcome-section {
+  background: $card-bg;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+.check-in-btn {
+  background: rgba($success, 0.1);
+  color: $success;
+  border: 1px solid rgba($success, 0.25);
+  border-radius: $radius-pill;
+  font-size: $font-size-sm;
+  font-weight: 600;
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $success;
+    flex-shrink: 0;
+  }
+}
+
+.greeting-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $text-dark;
+
+  .name-highlight { color: $primary; }
+}

@@ -1,6 +1,21 @@
-.CardList {
-  border: 1px solid var(--app-border);
-  border-radius: 8px;
-  padding: 16px;
-  background: var(--app-soft-bg);
+.card-list {
+  &__container {
+    display: grid;
+    gap: 16px;
+  }
+
+  &__title {
+    margin-bottom: 0;
+  }
+
+  &__card {
+    border-color: var(--app-border);
+    background: var(--app-soft-bg);
+  }
+
+  &__body {
+    p {
+      margin-bottom: 0;
+    }
+  }
 }

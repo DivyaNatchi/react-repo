@@ -1,0 +1,47 @@
+.mini-calendar {
+  background: $card-bg;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+
+  .mini-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+
+    .cal-day-label { font-size: 0.6rem; font-weight: 600; color: $text-muted; padding: 2px 0; text-transform: uppercase; }
+
+    .cal-day {
+      font-size: $font-size-xs;
+      padding: 4px 2px;
+      border-radius: $radius-xs;
+      cursor: pointer;
+      color: $text-dark;
+      &:hover { background: $body-bg; }
+      &.today { background: $primary; color: #fff; font-weight: 700; border-radius: 50%; }
+      &.other-month { color: $border-color; }
+    }
+  }
+}
+
+.event-card {
+  background: $card-bg;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+
+  .event-thumb { width: 60px; height: 50px; object-fit: cover; border-radius: $radius-sm; flex-shrink: 0; }
+
+  .event-category {
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: rgba($teal, 0.12);
+    color: $teal;
+    border-radius: $radius-xs;
+    padding: 2px 6px;
+    display: inline-block;
+  }
+
+  .event-title { font-size: $font-size-xs; font-weight: 600; color: $text-dark; line-height: 1.3; }
+}

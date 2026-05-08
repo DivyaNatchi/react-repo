@@ -1,0 +1,40 @@
+.prayer-widget {
+  background: $navy;
+  border-radius: $radius-lg;
+  padding: 16px 20px;
+  color: #fff;
+  min-width: 200px;
+  min-height: 120px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  .prayer-label {
+    font-size: $font-size-xs;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .prayer-name {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .prayer-time {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .prayer-mosque {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    font-size: 3rem;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+}

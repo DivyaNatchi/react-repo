@@ -7,6 +7,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
+        additionalData: `@import "./src/scss/variables";`,
         quietDeps: true,
         silenceDeprecations: [
           'legacy-js-api',

@@ -13,6 +13,14 @@ function toPascalCase(value) {
     .join('');
 }
 
+function toKebabCase(value) {
+  return value
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .toLowerCase();
+}
+
 function fail(message) {
   console.error(message);
   process.exit(1);
@@ -23,6 +31,7 @@ if (!rawName) {
 }
 
 const componentName = toPascalCase(rawName);
+const className = toKebabCase(componentName);
 
 if (!componentName) {
   fail('Component name must contain letters or numbers.');
@@ -45,9 +54,9 @@ writeFileSync(
 
 export default function ${componentName}() {
   return (
-    <section className="${componentName}">
-      <h2>${componentName}</h2>
-      <p>Update this component with real content.</p>
+    <section className="${className}">
+      <h2 className="${className}__title">${componentName}</h2>
+      <p className="${className}__text">Update this component with real content.</p>
     </section>
   );
 }
@@ -57,11 +66,19 @@ export default function ${componentName}() {
 
 writeFileSync(
   stylePath,
-  `.${componentName} {
+  `.${className} {
   border: 1px solid var(--app-border);
   border-radius: 8px;
   padding: 16px;
   background: var(--app-soft-bg);
+
+  &__title {
+    margin-bottom: 8px;
+  }
+
+  &__text {
+    margin-bottom: 0;
+  }
 }
 `,
   'utf8'
