@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './styles.scss';
 
 const filters = ['All', 'Movie Offers', 'Hotel Deals', 'Travel Discounts'];
 
