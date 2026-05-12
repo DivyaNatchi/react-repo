@@ -10,7 +10,7 @@
     color: $success;
     border: 1px solid rgba($success, 0.25);
     border-radius: $radius-pill;
-    font-size: $font-size-sm;
+    @include fluid-steps(font-size, (12px, 14px, 16px));
     font-weight: 600;
 
     .dot {
@@ -28,5 +28,28 @@
     color: $text-dark;
 
     .name-highlight { color: $primary; }
+  }
+
+  .info-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .info-label {
+    @include fluid-steps(font-size, (12px, 14px, 16px));
+    font-weight: var(--font-medium);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .info-value {
+    @include fluid-steps(font-size, (12px, 13px, 14px));
+
+    .info-highlight {
+      @include fluid-steps(font-size, (16px, 20px, 26px));
+      font-weight: var(--font-bold);
+    }
   }
 }

@@ -43,7 +43,7 @@ export default function AsideNav({ activePage, onNavigate, isOpen, onClose }) {
         >
           <span
             className="nav-icon flex-shrink-0"
-            style={{ maskImage: `url(${item.icon})`, WebkitMaskImage: `url(${item.icon})` }}
+            style={{ '--icon-url': `url(${item.icon})` }}
             aria-hidden="true"
           />
           {item.label}

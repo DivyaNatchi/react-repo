@@ -6,6 +6,9 @@ import 'swiper/css/navigation';
 import 'swiper/css/scrollbar';
 
 import { Navigation, Scrollbar } from 'swiper/modules';
+import swiperPrevIcon from '../../assets/images/swiper-prev.svg';
+import swiperNextIcon from '../../assets/images/swiper-next.svg';
+import linkIcon from '../../assets/images/link-Icon.svg';
 
 
 
@@ -61,7 +64,7 @@ export default function LatestNewsSection() {
                   <img src={main.image} alt={main.title} className="news-image" />
                   <div className="px-0 pb-0 pt-0 px-xl-3">
                     <p className="news-author mb-1">{main.author} &bull; {main.date}</p>
-                    <h4 className="news-title mb-1">{main.title} <img src="src/assets/images/link-Icon.svg" alt="" /></h4>
+                    <h4 className="news-title mb-1">{main.title} <img src={linkIcon} alt="" /></h4>
                     <p className="news-excerpt">{main.excerpt}</p>
                   </div>
                 </article>
@@ -89,7 +92,7 @@ export default function LatestNewsSection() {
                   <img src={main.image} alt={main.title} className="news-image" />
                   <div className="p-3 pt-0">
                     <p className="news-author mb-1">{main.author} &bull; {main.date}</p>
-                    <h4 className="news-title mb-1">{main.title} <img src="src/assets/images/link-Icon.svg" alt="" /></h4>
+                    <h4 className="news-title mb-1">{main.title} <img src={linkIcon} alt="" /></h4>
                     <p className="news-excerpt">{main.excerpt}</p>
                   </div>
                 </article>
@@ -117,7 +120,7 @@ export default function LatestNewsSection() {
                   <img src={main.image} alt={main.title} className="news-image" />
                   <div className="p-3 pt-0">
                     <p className="news-author mb-1">{main.author} &bull; {main.date}</p>
-                    <h4 className="news-title mb-1">{main.title} <img src="src/assets/images/link-Icon.svg" alt="" /></h4>
+                    <h4 className="news-title mb-1">{main.title} <img src={linkIcon} alt="" /></h4>
                     <p className="news-excerpt">{main.excerpt}</p>
                   </div>
                 </article>
@@ -139,8 +142,8 @@ export default function LatestNewsSection() {
           </SwiperSlide>
         </Swiper>
         <div className="custom-navigation d-flex gap-3 mb-4">
-          <button className="custom-prev shadow-sm"><img src="src/assets/images/swiper-prev.svg" alt="swiper previous" /></button>
-          <button className="custom-next shadow-sm"><img src="src/assets/images/swiper-next.svg" alt="swiper next" /></button>
+          <button className="custom-prev shadow-sm"><img src={swiperPrevIcon} alt="swiper previous" /></button>
+          <button className="custom-next shadow-sm"><img src={swiperNextIcon} alt="swiper next" /></button>
         </div>
       </div>
     </section>

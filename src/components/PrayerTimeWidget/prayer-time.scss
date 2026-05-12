@@ -1,42 +1,61 @@
 @layer components {
-  .prayer-widget {
-    background: $navy;
-    border-radius: $radius-lg;
-    padding: 16px 20px;
-    color: #fff;
-    min-width: 200px;
-    min-height: 120px;
-    position: relative;
-    overflow: hidden;
-    flex-shrink: 0;
+  .prayer-card {
+    width: 100%;
+    border-radius: var(--radius-2xl);
+    @include fluid-steps(padding, (20px, 36px));
+    background: linear-gradient(180deg, var(--color-accent-teal), var(--color-accent-blue));
+    @include fluid-steps(gap, (16px, 24px));
 
-    .prayer-label {
-      font-size: $font-size-xs;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+    @include respond-to('lg') {
+      flex-shrink: 0;
+      @include fluid-steps(width, (200px, 337px));
+      align-self: stretch;
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      @include fluid-steps(width, (280px, 337px));
+    }
+
+    // "Next Prayer" label
+    p {
+      @include fluid-steps(font-size, (12px, 16px, 20px));
+      font-weight: var(--font-medium);
+      color: var(--color-white);
       text-transform: uppercase;
-      opacity: 0.7;
+      letter-spacing: var(--tracking-wide);
+      margin-block-end: 0;
     }
 
-    .prayer-name {
-      font-size: $font-size-sm;
-      font-weight: 600;
-      opacity: 0.85;
+    // Prayer name
+    h2 {
+      @include fluid-steps(font-size, (14px, 16px, 20px));
+      font-weight: var(--font-medium);
+      color: var(--color-white);
+      margin-block-end: 0;
+      letter-spacing: normal;
     }
 
-    .prayer-time {
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1;
+    // Prayer time
+    time {
+      @include fluid-steps(font-size, (22px, 28px, 36px));
+      font-weight: var(--font-bold);
+      color: var(--color-white);
+      display: block;
     }
 
-    .prayer-mosque {
-      position: absolute;
-      inset-inline-end: 12px;
-      bottom: 10px;
-      font-size: 3rem;
-      opacity: 0.18;
-      pointer-events: none;
+    // Mosque icon
+    .nav-icon {
+      display: block;
+      align-self: flex-end;
+      flex-shrink: 0;
+      @include fluid-steps((width, height), (56px, 92px));
+      background-color: var(--color-white);
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
     }
   }
 }

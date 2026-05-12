@@ -52,7 +52,7 @@ export default function MainLayout({ activePage, onNavigate, children, rightSide
             </main>
             {rightSidebar && (
               <aside className="sidebar-end" aria-label="Sidebar widgets">
-                {rightSidebar}
+                {/* {rightSidebar} */}
               </aside>
             )}
           </div>
