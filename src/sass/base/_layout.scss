@@ -1,0 +1,35 @@
+@layer base {
+  // ── Shared page utilities ──────────────────────────────────
+  // Component-specific layout (app-root, site-header, aside-nav,
+  // site-body, main-content, sidebar-end) lives in each
+  // component's own SCSS under @layer components.
+
+  .section-card {
+    background: $card-bg;
+    border-radius: $radius-lg;
+    padding: 16px;
+    box-shadow: $shadow-card;
+  }
+
+  .section-title {
+    font-size: $font-size-md;
+    font-weight: 600;
+    color: $text-dark;
+    margin-bottom: 12px;
+  }
+
+  // ── Legacy inner-page shell ────────────────────────────────
+  .app-shell {
+    width: min(960px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 48px 0;
+  }
+
+  .page-section {
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    padding: 32px;
+    background: $card-bg;
+    box-shadow: 0 16px 40px rgb(15 23 42 / 0.08);
+  }
+}

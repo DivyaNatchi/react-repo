@@ -1,4 +1,4 @@
-import './styles.scss';
+import './card-list.scss';
 
 export default function CardList() {
   return (

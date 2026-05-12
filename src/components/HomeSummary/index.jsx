@@ -1,4 +1,4 @@
-import './styles.scss';
+import './home-summary.scss';
 
 export default function HomeSummary() {
   return (

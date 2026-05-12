@@ -1,4 +1,4 @@
-import './styles.scss';
+import './world-clock.scss';
 
 const clocks = [
   { city: 'Qatar',               time: '09:43', ampm: 'AM', offset: null,        date: 'Friday, Dec 01, 2023' },

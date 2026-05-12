@@ -1,4 +1,4 @@
-import './styles.scss';
+import './settings.scss';
 
 const settings = [
   'React entry point configured',

@@ -1,0 +1,15 @@
+// ============================================================
+// TYPOGRAPHY TOKENS — QFZ Sharepoint Intranet
+// SCSS variables only — CSS custom properties are in base/_css-vars.scss
+// ============================================================
+
+// ── Bootstrap overrides ────────────────────────────────────
+$font-family-base:
+  'Cairo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+// ── Legacy SCSS bridge ─────────────────────────────────────
+$font-size-xs:   0.6875rem;
+$font-size-sm:   0.8125rem;
+$font-size-base: 0.9375rem;
+$font-size-md:   1rem;
+$font-size-lg:   1.125rem;

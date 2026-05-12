@@ -87,8 +87,10 @@ export default function ${pageName}() {
 
 writeFileSync(
   stylePath,
-  `.${pageId}-page {
-  // Add ${pageLabel} page-specific styles here.
+  `@layer components {
+  .${pageId}-page {
+    // Add ${pageLabel} page-specific styles here.
+  }
 }
 `,
   'utf8'

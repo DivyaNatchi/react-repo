@@ -1,4 +1,4 @@
-import './styles.scss';
+import './ms-tools.scss';
 
 const tools = [
   { id: 1, name: 'Microsoft Password Reset', icon: '🔐' },

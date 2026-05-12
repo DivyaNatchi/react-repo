@@ -1,0 +1,18 @@
+@layer components {
+  .report-issue {
+    background: $card-bg;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-card;
+
+    .contact-btn {
+      background: $maroon;
+      border: none;
+      border-radius: $radius-pill;
+      color: #fff;
+      font-size: $font-size-sm;
+      font-weight: 600;
+      transition: filter 0.15s;
+      &:hover { filter: brightness(0.9); }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import './styles.scss';
+import './links.scss';
 
 const links = [
   { id: 1, label: 'IT Service Desk',              icon: '⊞', featured: true },

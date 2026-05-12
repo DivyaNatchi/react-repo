@@ -1,4 +1,4 @@
-import './styles.scss';
+import './calendar.scss';
 
 const dates = [
   { num: '01', day: 'MON', active: true },

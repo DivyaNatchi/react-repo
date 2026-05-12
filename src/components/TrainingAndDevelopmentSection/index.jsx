@@ -1,4 +1,4 @@
-import './styles.scss';
+import './training.scss';
 
 export default function TrainingAndDevelopmentSection() {
   return (

@@ -1,4 +1,4 @@
-import './styles.scss';
+import './training.scss';
 
 const rows = Array.from({ length: 10 }, (_, i) => ({
   id: i + 1,

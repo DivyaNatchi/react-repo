@@ -1,4 +1,4 @@
-import './styles.scss';
+import './staff-directory.scss';
 
 export default function StaffDirectorySection() {
   return (

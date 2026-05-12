@@ -1,4 +1,4 @@
-import './styles.scss';
+import './prayer-time.scss';
 
 export default function PrayerTimeWidget() {
   return (

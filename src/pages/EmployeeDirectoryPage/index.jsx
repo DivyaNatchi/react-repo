@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import './styles.scss';
+import './employee-directory.scss';
 
 const filters = ['All', 'Information Technology', 'Human Resource', 'Finance'];
 

@@ -1,4 +1,4 @@
-import './styles.scss';
+import './useful-contacts.scss';
 
 const contacts = [
   { id: 1, name: 'Employee Relations' },

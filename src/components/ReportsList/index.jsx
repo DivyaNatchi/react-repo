@@ -1,4 +1,4 @@
-import './styles.scss';
+import './reports-list.scss';
 
 const reports = [
   { name: 'Site readiness', status: 'Ready' },

@@ -1,4 +1,4 @@
-import './styles.scss';
+import './report-issue.scss';
 
 export default function ReportIssueSection() {
   return (

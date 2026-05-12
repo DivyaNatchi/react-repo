@@ -1,0 +1,20 @@
+// ── Layer order — must be first ────────────────────────────
+@import 'base/layers';
+
+// ── CSS custom properties — loaded exactly once ────────────
+@import 'base/css-vars';
+
+// ── Bootstrap ──────────────────────────────────────────────
+@layer bootstrap {
+  @import 'bootstrap/scss/bootstrap';
+}
+
+// ── Base ───────────────────────────────────────────────────
+@import 'base/reset';
+@import 'base/base';
+@import 'base/layout';
+
+// ── Utilities ──────────────────────────────────────────────
+@import 'utilities/mixins';
+@import 'utilities/functions';
+@import 'utilities/color-utils';

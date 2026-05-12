@@ -7,7 +7,10 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@import "./src/scss/variables";`,
+        additionalData: `
+          @use "/src/sass/tokens" as *;
+          @use "/src/sass/utilities/mixins" as *;
+        `,
         quietDeps: true,
         silenceDeprecations: [
           'legacy-js-api',

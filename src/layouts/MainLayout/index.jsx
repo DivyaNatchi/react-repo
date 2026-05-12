@@ -1,35 +1,62 @@
-import './styles.scss';
+import { useState } from 'react';
+import './main-layout.scss';
 import Header from '../Header';
 import AsideNav from '../AsideNav';
+import quoteIcon from '../../assets/images/quote-up-square-icon.svg';
 
 export default function MainLayout({ activePage, onNavigate, children, rightSidebar }) {
+  const [navOpen, setNavOpen] = useState(false);
+
+  function handleNavigate(id) {
+    onNavigate(id);
+    setNavOpen(false);
+  }
+
   return (
     <div className="app-root">
-      <Header />
+      <Header navOpen={navOpen} onMenuToggle={() => setNavOpen(o => !o)} />
 
-      <div className="ceo-banner d-flex align-items-center px-4 gap-3">
-        <div className="ceo-icon d-flex align-items-center justify-content-center flex-shrink-0">
-          cc
+      <section className="banner">
+        <div className="banner-inner d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-3 gap-lg-4">
+
+          <div className="d-flex align-items-center gap-2 flex-shrink-0 justify-content-center justify-content-lg-start">
+            <img src={quoteIcon} alt="" aria-hidden="true" />
+            <span className="section-label">From the words of the CEO</span>
+          </div>
+
+          <blockquote className="quote-card flex-grow-1 mb-0">
+            <p className="text-black mb-0">
+              "The compliance rate has never been higher. Our team is proud to be part of this modern
+              effort that better serves the citizens."
+            </p>
+          </blockquote>
+
         </div>
-        <span className="fw-semibold text-dark" style={{ fontSize: '0.8125rem', whiteSpace: 'nowrap' }}>
-          From the words of the CEO
-        </span>
-        <p className="mb-0 text-muted fst-italic" style={{ fontSize: '0.8125rem' }}>
-          "The compliance rate has never been higher. Our team is proud to be part of this modern
-          effort that better serves the citizens."
-        </p>
-      </div>
+      </section>
 
       <div className="site-body">
-        <AsideNav activePage={activePage} onNavigate={onNavigate} />
-        <main className="main-content p-4" id="main-content">
-          {children}
-        </main>
-        {rightSidebar && (
-          <aside className="right-sidebar d-flex flex-column gap-3 p-3" aria-label="Sidebar widgets">
-            {rightSidebar}
-          </aside>
+        <AsideNav activePage={activePage} onNavigate={handleNavigate} isOpen={navOpen} onClose={() => setNavOpen(false)} />
+
+        {navOpen && (
+          <div
+            className="nav-backdrop"
+            onClick={() => setNavOpen(false)}
+            aria-hidden="true"
+          />
         )}
+
+        <div className="page-scroll">
+          <div className="content-columns">
+            <main className="main-content" id="main-content">
+              {children}
+            </main>
+            {rightSidebar && (
+              <aside className="sidebar-end" aria-label="Sidebar widgets">
+                {rightSidebar}
+              </aside>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -1,0 +1,22 @@
+@layer utilities {
+  $color-map: (
+    "primary":      var(--color-primary),
+    "primary-dark": var(--color-primary-dark),
+    "navy":         var(--color-navy),
+    "maroon":       var(--color-maroon),
+    "success":      var(--color-success),
+    "warning":      var(--color-warning),
+    "orange":       var(--color-orange),
+    "teal":         var(--color-teal),
+    "text-dark":    var(--color-text-dark),
+    "text-muted":   var(--color-text-muted),
+    "white":        var(--color-white),
+    "black":        var(--color-black),
+  );
+
+  @each $name, $color in $color-map {
+    .bg-#{$name}     { background-color: #{$color} !important; }
+    .text-#{$name}   { color:            #{$color} !important; }
+    .border-#{$name} { border-color:     #{$color} !important; }
+  }
+}

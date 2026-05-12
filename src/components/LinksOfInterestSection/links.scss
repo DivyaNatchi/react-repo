@@ -1,0 +1,36 @@
+@layer components {
+  .links-section {
+    background: $card-bg;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-card;
+  }
+
+  .link-item {
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    transition: background 0.15s;
+    text-decoration: none;
+
+    .link-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: $radius-sm;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    &.link-featured {
+      background: $maroon;
+      color: #fff;
+      .link-icon { background: rgba(255,255,255,0.15); color: #fff; }
+    }
+
+    &:not(.link-featured) {
+      background: $body-bg;
+      color: $text-dark;
+      &:hover { background: darken($body-bg, 3%); }
+      .link-icon { background: $card-bg; color: $primary; }
+    }
+  }
+}

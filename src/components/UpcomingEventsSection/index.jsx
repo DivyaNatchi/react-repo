@@ -1,4 +1,4 @@
-import './styles.scss';
+import './upcoming-events.scss';
 
 const CAL_DAYS = ['S','M','T','W','T','F','S'];
 const CAL_GRID = [

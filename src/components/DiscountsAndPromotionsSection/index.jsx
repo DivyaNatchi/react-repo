@@ -1,4 +1,4 @@
-import './styles.scss';
+import './discounts.scss';
 
 const discounts = [
   { id: 1, image: 'https://picsum.photos/seed/novo/300/200',   provider: 'NOVO CINEMA', title: '30% Off for Selected Movies', expiry: '24 - AUG - 2024' },

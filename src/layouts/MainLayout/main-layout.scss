@@ -1,0 +1,146 @@
+@layer components {
+  .app-root {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  // aside-nav and page-scroll sit side by side
+  // aside-nav is outside page-scroll so it never scrolls
+  .site-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  // Single scrollbar — ceo-banner + all content scroll together
+  .page-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-width: 0;
+  }
+
+  // ── CEO Quote Banner ───────────────────────────────────────
+  .banner {
+    flex-shrink: 0;
+    background-color: rgba(47, 88, 165, 0.05);
+    @include fluid-steps(padding-block, (8px, 12px));
+    @include fluid-steps(border-end-start-radius, (16px, 32px, 48px));
+    @include fluid-steps(border-end-end-radius, (16px, 32px, 48px));
+
+    .banner-inner {
+      max-width: 1920px;
+      margin-inline: auto;
+      @include fluid-steps(padding-inline, (16px, 56px));
+    }
+
+    img {
+      @include fluid-steps((width, height), (24px, 32px));
+      flex-shrink: 0;
+    }
+  }
+
+  // ── Section label ──────────────────────────────────────────
+  .section-label {
+    @include fluid-steps(font-size, (16px, 20px));
+    font-weight: var(--font-semi);
+    color: var(--color-text-primary);
+    white-space: nowrap;
+  }
+
+  // ── Frosted quote card ─────────────────────────────────────
+  .quote-card {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.16));
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-2xl);
+    @include fluid-steps(padding-inline, (24px, 32px));
+    padding-block: var(--space-3);
+    display: flex;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-md);
+
+    @include respond-to('lg') {
+      padding-block: 0;
+      min-height: rem(77);
+    }
+
+    p {
+      @include fluid-steps(font-size, (14px, 18px));
+      font-weight: var(--font-medium);
+      line-height: var(--leading-snug);
+    }
+  }
+
+  // ── Hamburger (mobile/tablet only, hidden at lg+) ──────────
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: rem(5);
+    width: rem(36);
+    height: rem(36);
+    padding: rem(6);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+
+    &:hover { background-color: rgba(47, 88, 165, 0.08); }
+
+    span {
+      display: block;
+      width: 100%;
+      height: rem(2);
+      background-color: var(--color-accent-blue);
+      border-radius: rem(2);
+    }
+
+    // Hide on desktop — no Bootstrap utilities needed
+    @include respond-to('lg') {
+      display: none;
+    }
+  }
+
+  // ── Nav backdrop (mobile overlay) ─────────────────────────
+  .nav-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-overlay) - 1);
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+
+  // main-content + sidebar-end share page-scroll width
+  .content-columns {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    @include respond-to('md') {
+      flex-direction: row;
+    }
+  }
+
+  // overflow: unset overrides base layer's overflow-y: auto on both
+  .main-content {
+    flex: 1;
+    min-width: 0;
+    overflow: unset;
+    padding: var(--space-6);
+  }
+
+  .sidebar-end {
+    width: $sidebar-end-width;
+    flex-shrink: 0;
+    overflow: unset;
+    background: $sidebar-bg;
+    padding: var(--space-5) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}

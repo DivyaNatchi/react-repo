@@ -1,0 +1,115 @@
+@layer components {
+  .aside-nav {
+    width: $sidebar-width;
+    // background: var(--color-bg-main);
+    // border-inline-end: 1px solid var(--color-border);
+    flex-shrink: 0;
+    overflow: hidden; // prevent content spill; mobile drawer scrolls internally if needed
+    padding: 20px 12px;
+
+    // ── Mobile / tablet drawer (below lg = 1024px) ──────────
+    @media (max-width: 1023.98px) {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      z-index: var(--z-overlay);
+      transform: translateX(-110%);
+      transition: transform 0.28s ease;
+
+      &.is-open { transform: translateX(0); }
+
+      // RTL: nav slides from the end side
+      [dir="rtl"] & {
+        transform: translateX(110%);
+        &.is-open { transform: translateX(0); }
+      }
+    }
+
+    // ── Nav header row (label + close button) ──────────────
+    .nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 8px;
+    }
+
+    .nav-menu-label {
+      font-size: $font-size-xs;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent-blue);
+      margin-bottom: 0;
+    }
+
+    // ── Close button (mobile/tablet only) ──────────────────
+    .nav-close {
+      display: none;
+      position: relative;
+      width: rem(32);
+      height: rem(32);
+      padding: rem(6);
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+
+      &:hover { background-color: rgba(47, 88, 165, 0.08); }
+
+      span {
+        position: absolute;
+        top: 50%;
+        inset-inline-start: 50%;
+        width: rem(16);
+        height: rem(2);
+        background-color: var(--color-accent-blue);
+        border-radius: rem(2);
+        translate: -50% -50%;
+
+        &:first-child { rotate: 45deg; }
+        &:last-child  { rotate: -45deg; }
+      }
+
+      @media (max-width: 1023.98px) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    .nav-item {
+      border-radius: $radius-md;
+      font-size: $font-size-sm;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      cursor: pointer;
+      transition: background 0.15s;
+      width: 100%;
+      text-align: start;
+      padding: 9px 12px;
+      margin-bottom: 2px;
+
+      .nav-icon {
+        display: block;
+        width: 22px;
+        height: 22px;
+        background-color: var(--color-accent-blue);
+        mask-size: contain;
+        mask-repeat: no-repeat;
+        mask-position: center;
+        -webkit-mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+      }
+
+      &:hover { background: rgba(47, 88, 165, 0.06); }
+
+      &.active {
+        background: var(--color-white);
+        box-shadow: $shadow-md;
+      }
+    }
+  }
+}

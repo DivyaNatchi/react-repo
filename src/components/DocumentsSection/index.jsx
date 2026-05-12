@@ -1,4 +1,4 @@
-import './styles.scss';
+import './documents.scss';
 
 const documents = [
   { id: 1, name: 'Implicit Knowledge' },

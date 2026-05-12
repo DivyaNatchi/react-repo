@@ -1,4 +1,4 @@
-import './styles.scss';
+import './applications.scss';
 
 const apps = [
   { id: 1, name: 'Tawasol',          icon: '🌐' },

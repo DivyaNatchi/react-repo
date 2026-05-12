@@ -1,0 +1,23 @@
+@layer components {
+  .simple-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    padding: 16px;
+    background: var(--app-soft-bg);
+
+    strong {
+      color: var(--app-success);
+      font-size: 0.9rem;
+    }
+  }
+}

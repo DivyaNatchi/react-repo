@@ -1,4 +1,4 @@
-import './styles.scss';
+import './welcome.scss';
 import PrayerTimeWidget from '../PrayerTimeWidget';
 
 export default function WelcomeSection() {

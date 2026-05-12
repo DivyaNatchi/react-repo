@@ -1,30 +1,51 @@
-import './styles.scss';
+import './aside-nav.scss';
+import categoryIcon      from '../../assets/images/category-icon.svg';
+import peopleIcon        from '../../assets/images/people-icon.svg';
+import noteFavoriteIcon  from '../../assets/images/note-favorite-icon.svg';
+import alertIcon         from '../../assets/images/alert-icon.svg';
+import docIcon           from '../../assets/images/doc-icon.svg';
+import meetingIcon       from '../../assets/images/meeting-icon.svg';
 
 const navItems = [
-  { id: 'home',      label: 'ESS redirect button',   icon: '⊞' },
-  { id: 'directory', label: 'Employee Directory',     icon: '👥' },
-  { id: 'training',  label: 'Training & Development', icon: '💼' },
-  { id: 'discounts', label: 'Discounts & Offers',     icon: '🏷️' },
-  { id: 'documents', label: 'Employee Documents',     icon: '📋' },
-  { id: 'meetings',  label: 'Meeting Room Booking',   icon: '📅' },
+  { id: 'home',      label: 'ESS redirect button',   icon: categoryIcon },
+  { id: 'directory', label: 'Employee Directory',     icon: peopleIcon },
+  { id: 'training',  label: 'Training & Development', icon: noteFavoriteIcon },
+  { id: 'discounts', label: 'Discounts & Offers',     icon: alertIcon },
+  { id: 'documents', label: 'Employee Documents',     icon: docIcon },
+  { id: 'meetings',  label: 'Meeting Room Booking',   icon: meetingIcon },
 ];
 
-export default function AsideNav({ activePage, onNavigate }) {
+export default function AsideNav({ activePage, onNavigate, isOpen, onClose }) {
   return (
-    <nav className="aside-nav p-3" aria-label="Main navigation">
-      <div className="text-uppercase fw-bold mb-2 px-2" style={{ fontSize: '0.7rem', letterSpacing: '0.08em', color: '#2563EB' }}>
-        Menu
+    <nav
+      id="aside-nav"
+      className={`aside-nav${isOpen ? ' is-open' : ''}`}
+      aria-label="Main navigation"
+    >
+      <div className="nav-header">
+        <div className="nav-menu-label">Menu</div>
+        <button
+          className="nav-close"
+          onClick={onClose}
+          aria-label="Close navigation"
+        >
+          <span />
+          <span />
+        </button>
       </div>
+
       {navItems.map((item) => (
         <button
           key={item.id}
-          className={`nav-item d-flex align-items-center gap-2 px-3 py-2 mb-1${activePage === item.id ? ' active' : ''}`}
+          className={`nav-item d-flex align-items-center gap-2${activePage === item.id ? ' active' : ''}`}
           onClick={() => onNavigate(item.id)}
           aria-current={activePage === item.id ? 'page' : undefined}
         >
-          <span className="nav-icon d-flex align-items-center justify-content-center flex-shrink-0" aria-hidden="true">
-            {item.icon}
-          </span>
+          <span
+            className="nav-icon flex-shrink-0"
+            style={{ maskImage: `url(${item.icon})`, WebkitMaskImage: `url(${item.icon})` }}
+            aria-hidden="true"
+          />
           {item.label}
         </button>
       ))}

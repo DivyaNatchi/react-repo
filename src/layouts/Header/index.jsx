@@ -1,8 +1,21 @@
-import './styles.scss';
+import './header.scss';
 
-export default function Header() {
+export default function Header({ navOpen, onMenuToggle }) {
   return (
     <header className="site-header d-flex align-items-center px-4 gap-3">
+
+      <button
+        className="hamburger"
+        onClick={onMenuToggle}
+        aria-label="Toggle navigation"
+        aria-expanded={navOpen}
+        aria-controls="aside-nav"
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
       <div className="d-flex align-items-center gap-2 flex-shrink-0" style={{ minWidth: 160 }}>
         <div className="logo-flag" aria-hidden="true">
           <span className="flag-bar bar-1" />

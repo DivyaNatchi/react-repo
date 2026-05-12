@@ -1,0 +1,23 @@
+@layer components {
+  .card-list {
+    &__container {
+      display: grid;
+      gap: 16px;
+    }
+
+    &__title {
+      margin-bottom: 0;
+    }
+
+    &__card {
+      border-color: var(--app-border);
+      background: var(--app-soft-bg);
+    }
+
+    &__body {
+      p {
+        margin-bottom: 0;
+      }
+    }
+  }
+}

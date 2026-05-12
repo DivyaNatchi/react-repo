@@ -39,8 +39,9 @@ if (!componentName) {
 
 const componentsDir = path.join(process.cwd(), 'src', 'components');
 const componentDir = path.join(componentsDir, componentName);
+const scssName = `${className}.scss`;
 const filePath = path.join(componentDir, 'index.jsx');
-const stylePath = path.join(componentDir, 'styles.scss');
+const stylePath = path.join(componentDir, scssName);
 
 if (existsSync(componentDir)) {
   fail(`Component folder already exists: src/components/${componentName}`);
@@ -50,7 +51,7 @@ mkdirSync(componentDir, { recursive: true });
 
 writeFileSync(
   filePath,
-  `import './styles.scss';
+  `import './${className}.scss';
 
 export default function ${componentName}() {
   return (
@@ -66,18 +67,20 @@ export default function ${componentName}() {
 
 writeFileSync(
   stylePath,
-  `.${className} {
-  border: 1px solid var(--app-border);
-  border-radius: 8px;
-  padding: 16px;
-  background: var(--app-soft-bg);
+  `@layer components {
+  .${className} {
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    padding: 16px;
+    background: var(--app-soft-bg);
 
-  &__title {
-    margin-bottom: 8px;
-  }
+    &__title {
+      margin-bottom: 8px;
+    }
 
-  &__text {
-    margin-bottom: 0;
+    &__text {
+      margin-bottom: 0;
+    }
   }
 }
 `,
@@ -85,4 +88,4 @@ writeFileSync(
 );
 
 console.log(`Created src/components/${componentName}/index.jsx`);
-console.log(`Created src/components/${componentName}/styles.scss`);
+console.log(`Created src/components/${componentName}/${scssName}`);

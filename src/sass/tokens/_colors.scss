@@ -1,0 +1,32 @@
+// ============================================================
+// COLOR TOKENS — QFZ Sharepoint Intranet
+// SCSS variables only — CSS custom properties are in base/_css-vars.scss
+// ============================================================
+
+// ── Bootstrap overrides (must be before bootstrap import) ──
+$body-color:  #000101;
+$body-bg:     #ffffff;
+$link-color:  #8A1538;
+
+// ── Legacy SCSS bridge ─────────────────────────────────────
+// Kept only to avoid breaking existing component SCSS during rebuild.
+// Remove each var as its component is rebuilt to use CSS custom properties.
+$primary:        #8A1538;
+$primary-dark:   #6a1028;
+$navy:           #172243;
+$maroon:         #8A1538;
+$maroon-dark:    #6a1028;
+$card-bg:        #ffffff;
+$sidebar-bg:     #F8F7F6;
+$text-dark:      #000101;
+$text-muted:     #525252;
+$border-color:   #e4e4e4;
+$success:        #409c49;
+$warning:        #f9a145;
+$orange:         #f9a145;
+$teal:           #04a0c5;
+$teal-light:     #ccfbf1;
+$orange-light:   #fff7ed;
+$finance-color:  #f9a145;
+$hr-color:       #409c49;
+$it-color:       #04a0c5;
