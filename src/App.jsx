@@ -24,7 +24,8 @@ export default function App() {
   return (
     <MainLayout
       activePage={activePage}
-      onNavigate={setActivePage}
+      // onNavigate={setActivePage}
+      onNavigate={() => setActivePage('home')}
       rightSidebar={page.hasRightSidebar ? <HomeRightSidebar /> : null}
     >
       <PageComponent />

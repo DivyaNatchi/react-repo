@@ -1,9 +1,4 @@
 @layer components {
-  .welcome-section {
-    background: $card-bg;
-    border-radius: $radius-lg;
-    box-shadow: $shadow-card;
-  }
 
   .check-in-btn {
     background: rgba($success, 0.1);
@@ -23,17 +18,29 @@
   }
 
   .greeting-name {
-    font-size: 1.5rem;
+    @include fluid-steps(font-size, (18px, 21px, 24px));
     font-weight: 700;
     color: $text-dark;
 
-    .name-highlight { color: $primary; }
+    .name-highlight {
+      color: $primary;
+    }
   }
 
-  .info-icon {
+  .icon-wrap {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  .icon-wrap img {
     width: 20px;
     height: 20px;
-    flex-shrink: 0;
+    object-fit: contain;
   }
 
   .info-label {

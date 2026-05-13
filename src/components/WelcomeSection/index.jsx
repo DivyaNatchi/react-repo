@@ -18,7 +18,9 @@ export default function WelcomeSection() {
           </button>
           <div className="d-flex gap-4 flex-wrap">
             <div className="d-flex align-items-center gap-2">
-              <img src={sunnyIcon} alt="" aria-hidden="true" className="info-icon" />
+              <div className="icon-wrap bg-white">
+                <img src={sunnyIcon} alt="" aria-hidden="true" className="info-icon" />
+              </div>
               <div>
                 <div className="info-label">Weather</div>
                 <div className="info-value">
@@ -28,7 +30,9 @@ export default function WelcomeSection() {
               </div>
             </div>
             <div className="d-flex align-items-center gap-2">
-              <img src={clockIcon} alt="" aria-hidden="true" className="info-icon" />
+              <div className="icon-wrap bg-white">
+                <img src={clockIcon} alt="" aria-hidden="true" className="info-icon" />
+              </div>
               <div>
                 <div className="info-label">Date &amp; Time</div>
                 <div className="info-value">
