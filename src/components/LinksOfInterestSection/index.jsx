@@ -21,7 +21,7 @@ export default function LinksOfInterest() {
   return (
     <section className="links-of-interest-section section-card h-100" aria-labelledby="links-title">
       <h3 className="fw-bold mb-3" id="links-title">Links of interest</h3>
-      <ul className="interest-items d-flex flex-column gap-2 list-unstyled mb-0">
+      <ul className="interest-items scroll-fade d-flex flex-column gap-2 list-unstyled mb-0">
         {links.map((link, i) => (
           <li key={i}>
             <a

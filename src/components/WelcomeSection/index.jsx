@@ -12,17 +12,17 @@ export default function WelcomeSection() {
           <h2 className="text-dark fw-bold mb-3">
             Welcome, <span className="text-orange">Ahmed</span> 👋
           </h2>
-          <button className="check-in-btn d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 rounded-pill fw-semibold" type="button">
+          <button className="check-in-btn d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 rounded-pill fw-regular" type="button">
             <span className="dot rounded-circle flex-shrink-0" />
             Check In :&nbsp; 3:00 PM
           </button>
           <div className="d-flex gap-4 flex-wrap">
             <div className="d-flex align-items-center gap-2">
-              <div className="icon-wrap bg-white d-flex align-items-center justify-content-center rounded-circle">
+              <div className="icon-wrap bg-white d-flex align-items-center justify-content-center">
                 <img src={sunnyIcon} alt="" aria-hidden="true" className="info-icon" />
               </div>
               <div>
-                <div className="info-label fw-medium text-muted text-uppercase">Weather</div>
+                <div className="info-label fw-medium text-muted">Weather</div>
                 <div className="info-value">
                   <span className="info-highlight fw-bold text-blue">39°C</span>
                   <span> Mostly Sunny</span>
@@ -30,11 +30,11 @@ export default function WelcomeSection() {
               </div>
             </div>
             <div className="d-flex align-items-center gap-2">
-              <div className="icon-wrap bg-white d-flex align-items-center justify-content-center rounded-circle">
+              <div className="icon-wrap bg-white d-flex align-items-center justify-content-center">
                 <img src={clockIcon} alt="" aria-hidden="true" className="info-icon" />
               </div>
               <div>
-                <div className="info-label fw-medium text-muted text-uppercase">Date &amp; Time</div>
+                <div className="info-label fw-medium text-muted">Date &amp; Time</div>
                 <div className="info-value">
                   <span className="info-highlight fw-bold text-blue">3:00 PM</span>
                   <span> Wednesday, 01 Jan 2025</span>

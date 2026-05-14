@@ -1,11 +1,31 @@
 @layer components {
+  .ms-tools-grid {
+    max-height: 400px;
+    align-content: start;
+  }
+
   .tool-card {
     background: var(--color-white);
     border: 1px solid rgba(67, 76, 104, 0.08);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
-    transition: opacity 0.15s;
-    &:hover { opacity: 0.8; }
+    transition: background 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      background: linear-gradient(160deg, var(--color-accent-blue) 13.27%, #12223F 100%);
+      box-shadow: var(--shadow-md);
+
+      .tool-icon-box {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .icon-mask,
+      .tool-arrow {
+        background: var(--color-white);
+      }
+      .tool-label {
+        color: var(--color-white);
+      }
+    }
   }
 
   .tool-icon-box {
@@ -19,8 +39,7 @@
       @include fluid-steps((width, height), (24px, 26px, 29px));
       display: block;
       background: linear-gradient(160deg, var(--color-accent-blue) 13.27%, #12223F 100%);
-      -webkit-mask: var(--icon-src) center / contain no-repeat;
-              mask: var(--icon-src) center / contain no-repeat;
+      // mask URL comes from inline style in JSX — reliable in all builds
     }
   }
 
@@ -34,8 +53,7 @@
     display: inline-block;
     flex-shrink: 0;
     background: linear-gradient(160deg, var(--color-accent-blue) 13.27%, #12223F 100%);
-    -webkit-mask: var(--icon-src) center / contain no-repeat;
-            mask: var(--icon-src) center / contain no-repeat;
+    // mask URL comes from inline style in JSX — reliable in all builds
 
     html[dir='rtl'] & { transform: scaleX(-1); }
   }

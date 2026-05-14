@@ -18,6 +18,7 @@
     "muted-ui":     var(--color-bg-muted),
     "rose":         var(--color-bg-rose),
     "warm":         var(--color-bg-warm),
+    "light":        var(--color-bg-light),
   );
 
   @each $name, $color in $color-map {

@@ -4,15 +4,21 @@ import HomePage from './pages/HomePage';
 import EmployeeDirectoryPage from './pages/EmployeeDirectoryPage';
 import TrainingPage from './pages/TrainingPage';
 import DiscountsPage from './pages/DiscountsPage';
+import UpcomingEventsSection from './components/UpcomingEventsSection';
+
 const pageMap = {
-  home:      { component: HomePage,              hasRightSidebar: true },
-  directory: { component: EmployeeDirectoryPage,  hasRightSidebar: false },
-  training:  { component: TrainingPage,           hasRightSidebar: false },
-  discounts: { component: DiscountsPage,          hasRightSidebar: false },
+  home: { component: HomePage, hasRightSidebar: true },
+  directory: { component: EmployeeDirectoryPage, hasRightSidebar: false },
+  training: { component: TrainingPage, hasRightSidebar: false },
+  discounts: { component: DiscountsPage, hasRightSidebar: false },
 };
 
 function HomeRightSidebar() {
-  return null;
+  return (
+    <>
+      <UpcomingEventsSection />
+    </>
+  );
 }
 
 export default function App() {

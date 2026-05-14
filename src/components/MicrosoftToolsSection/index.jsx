@@ -5,6 +5,11 @@ import Icon3 from '../../assets/images/ms-tools-icon-3.svg';
 import Icon4 from '../../assets/images/ms-tools-icon-4.svg';
 import ArrowIcon from '../../assets/images/arrow-up-right.svg';
 
+const maskStyle = (url) => ({
+  WebkitMask: `url(${url}) center / contain no-repeat`,
+  mask:        `url(${url}) center / contain no-repeat`,
+});
+
 const tools = [
   { id: 1, name: 'Microsoft Password Reset', icon: Icon1 },
   { id: 2, name: 'General Services',          icon: Icon2 },
@@ -18,9 +23,9 @@ const tools = [
 
 export default function MicrosoftToolsSection() {
   return (
-    <section className="ms-tools-section section-card h-100" aria-labelledby="ms-tools-title">
+    <section className="ms-tools-section section-card h-100 " aria-labelledby="ms-tools-title">
       <h3 className="fw-bold mb-3" id="ms-tools-title">Microsoft Office Online Tools</h3>
-      <div className="row g-2">
+      <div className="row g-2 scroll-fade ms-tools-grid">
         {tools.map((tool) => (
           <div key={tool.id} className="col-6">
             <a
@@ -29,10 +34,10 @@ export default function MicrosoftToolsSection() {
               onClick={(e) => e.preventDefault()}
             >
               <span className="tool-icon-box d-flex align-items-center justify-content-center flex-shrink-0">
-                <span className="icon-mask" style={{ '--icon-src': `url(${tool.icon})` }} aria-hidden="true" />
+                <span className="icon-mask" style={maskStyle(tool.icon)} aria-hidden="true" />
               </span>
               <span className="tool-label fw-semibold flex-grow-1">{tool.name}</span>
-              <span className="tool-arrow flex-shrink-0" style={{ '--icon-src': `url(${ArrowIcon})` }} aria-hidden="true" />
+              <span className="tool-arrow flex-shrink-0" style={maskStyle(ArrowIcon)} aria-hidden="true" />
             </a>
           </div>
         ))}

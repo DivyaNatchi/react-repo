@@ -134,8 +134,12 @@
   }
 
   .sidebar-end {
-    width: $sidebar-end-width;
+    width: 100%;
     flex-shrink: 0;
+
+    @include respond-to('md') {
+      width: $sidebar-end-width;
+    }
     overflow: unset;
     background: $sidebar-bg;
     padding: var(--space-5) var(--space-4);

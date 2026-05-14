@@ -1,7 +1,5 @@
 import './calendar.scss';
 import calendarIcon from '../../assets/images/calendar-icon.svg';
-import prevArrow from '../../assets/images/start-arrow-icon.svg';
-import nextArrow from '../../assets/images/end-arrow-icon.svg';
 
 const dates = [
   { num: '01', day: 'MON', active: true },
@@ -32,10 +30,10 @@ export default function CalendarWidget() {
           </div>
           <div className="d-flex gap-2">
             <button className="cal-nav-btn d-flex align-items-center justify-content-center border-0 rounded-circle" aria-label="Previous month">
-              <span className="cal-nav-icon d-block" style={{ '--icon-url': `url(${prevArrow})` }} aria-hidden="true" />
+              <span className="cal-nav-icon cal-nav-prev d-block" aria-hidden="true" />
             </button>
             <button className="cal-nav-btn d-flex align-items-center justify-content-center border-0 rounded-circle" aria-label="Next month">
-              <span className="cal-nav-icon d-block" style={{ '--icon-url': `url(${nextArrow})` }} aria-hidden="true" />
+              <span className="cal-nav-icon cal-nav-next d-block" aria-hidden="true" />
             </button>
           </div>
         </div>

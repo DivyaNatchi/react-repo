@@ -11,7 +11,7 @@ export default function WorldClockWidget() {
     <section className="world-clock section-card h-100" aria-labelledby="world-clock-title">
       <h3 className="fw-bold mb-3" id="world-clock-title">World Clock</h3>
 
-      <div className="d-flex flex-column gap-2">
+      <div className="world-clock-list scroll-fade d-flex flex-column gap-2">
         {clocks.map((c) => (
           <div key={c.city} className="tile-card bg-rose">
             <p className="clock-location fw-medium text-muted mb-2">{c.city}</p>

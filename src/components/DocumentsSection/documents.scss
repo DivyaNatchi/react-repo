@@ -2,19 +2,6 @@
   .files-documents-section {
     .doc-list {
       max-height: 400px;
-      overflow-y: scroll;
-      scrollbar-width: thin;
-      scrollbar-color: transparent transparent;
-      padding-inline-end: 5px;
-
-      &::-webkit-scrollbar          { width: 6px; }
-      &::-webkit-scrollbar-track    { border-radius: 10px; background: transparent; }
-      &::-webkit-scrollbar-thumb    { border-radius: 10px; background: transparent; transition: background 0.3s ease; }
-
-      &:hover {
-        scrollbar-color: rgba(0, 0, 0, 0.4) transparent;
-      }
-      &:hover::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.4); }
     }
   }
 

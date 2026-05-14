@@ -1,11 +1,14 @@
 @layer components {
+  .world-clock-list {
+    max-height: 300px;
+  }
+
   .world-clock .tile-card {
     @include fluid-steps(padding, (12px, 16px, 20px));
   }
 
   .clock-hours {
     @include fluid-steps(font-size, (18px, 21px, 24px));
-    line-height: 1;
   }
 
   .clock-ampm {

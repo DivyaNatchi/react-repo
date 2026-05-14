@@ -27,16 +27,17 @@
   .cal-nav-icon {
     @include fluid-steps((width, height), (12px, 14px, 16px));
     background-color: var(--color-text-primary);
-    mask-image: var(--icon-url);
-    mask-size: contain;
-    mask-repeat: no-repeat;
-    mask-position: center;
-    -webkit-mask-image: var(--icon-url);
-    -webkit-mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-
     html[dir='rtl'] & { transform: scaleX(-1); }
+  }
+
+  .cal-nav-prev {
+    -webkit-mask: url('../../assets/images/start-arrow-icon.svg') center / contain no-repeat;
+            mask: url('../../assets/images/start-arrow-icon.svg') center / contain no-repeat;
+  }
+
+  .cal-nav-next {
+    -webkit-mask: url('../../assets/images/end-arrow-icon.svg') center / contain no-repeat;
+            mask: url('../../assets/images/end-arrow-icon.svg') center / contain no-repeat;
   }
 
   // ── Day strip ─────────────────────────────────────────────

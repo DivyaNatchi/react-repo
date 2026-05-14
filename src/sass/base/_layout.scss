@@ -7,8 +7,9 @@
   .section-card {
     background: $card-bg;
     border-radius: $radius-lg;
-    @include fluid-steps(padding, (16px, 24px, 36px));
+    @include fluid-steps(padding, (14px, 20px, 32px));
     box-shadow: $shadow-card;
+    border: 1px solid var(--color-bg-light);
   }
 
   // Reusable inner tile — white border + rounded-xl shape only.
@@ -37,6 +38,22 @@
     cursor: pointer;
     transition: opacity 0.15s;
     &:hover { opacity: 0.88; }
+  }
+
+  // Reusable scrollable container — hidden scrollbar that fades in on hover.
+  // Compose with max-height and overflow content as needed.
+  .scroll-fade {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    padding-inline-end: 5px;
+
+    &::-webkit-scrollbar          { width: 6px; }
+    &::-webkit-scrollbar-track    { border-radius: 10px; background: transparent; }
+    &::-webkit-scrollbar-thumb    { border-radius: 10px; background: transparent; transition: background 0.3s ease; }
+
+    &:hover { scrollbar-color: rgba(0, 0, 0, 0.4) transparent; }
+    &:hover::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.4); }
   }
 
   // ── Legacy inner-page shell ────────────────────────────────

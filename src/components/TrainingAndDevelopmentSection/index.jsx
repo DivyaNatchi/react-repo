@@ -15,7 +15,7 @@ export default function TrainingAndDevelopmentSection() {
       <p className="training-desc mt-3 mb-0">
         Explore our Trainings and Development Courses Under Our Professionals
       </p>
-      <button className="btn-white px-lg-5 px-3 py-2 mt-auto" type="button">
+      <button className="btn-white px-lg-4 px-3 py-2 mt-lg-4 mt-3" type="button">
         View Courses
       </button>
     </section>
