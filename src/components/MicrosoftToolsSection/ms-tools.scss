@@ -15,16 +15,10 @@
       background: linear-gradient(160deg, var(--color-accent-blue) 13.27%, #12223F 100%);
       box-shadow: var(--shadow-md);
 
-      .tool-icon-box {
-        background: rgba(255, 255, 255, 0.15);
-      }
-      .icon-mask,
-      .tool-arrow {
-        background: var(--color-white);
-      }
-      .tool-label {
-        color: var(--color-white);
-      }
+      .tool-icon-box { background: rgba(255, 255, 255, 0.15); }
+      .tool-icon-img { filter: brightness(0) invert(1); }
+      .tool-arrow    { filter: brightness(0) invert(1); }
+      .tool-label    { color: var(--color-white); }
     }
   }
 
@@ -34,26 +28,23 @@
     border-radius: var(--radius-xl);
     flex-shrink: 0;
     aspect-ratio: 1;
+  }
 
-    .icon-mask {
-      @include fluid-steps((width, height), (24px, 26px, 29px));
-      display: block;
-      background: linear-gradient(160deg, var(--color-accent-blue) 13.27%, #12223F 100%);
-      // mask URL comes from inline style in JSX — reliable in all builds
-    }
+  .tool-icon-img {
+    @include fluid-steps((width, height), (24px, 26px, 29px));
+    transition: filter 0.2s;
   }
 
   .tool-label {
     @include fluid-steps(font-size, (11px, 12px, 13px));
     color: var(--color-navy);
+    transition: color 0.2s;
   }
 
   .tool-arrow {
     @include fluid-steps((width, height), (14px, 15px, 16px));
-    display: inline-block;
-    flex-shrink: 0;
-    background: linear-gradient(160deg, var(--color-accent-blue) 13.27%, #12223F 100%);
-    // mask URL comes from inline style in JSX — reliable in all builds
+    transition: filter 0.2s;
+    opacity: 0.6;
 
     html[dir='rtl'] & { transform: scaleX(-1); }
   }
