@@ -14,11 +14,12 @@ const toKey = (d) =>
 const allEvents = [
   { id: 1, date: '2025-07-04', dots: ['warm', 'blue'], image: img1, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
   { id: 2, date: '2025-07-08', dots: ['blue'],          image: img2, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
-  { id: 3, date: '2025-07-14', dots: ['warm', 'blue'], image: img3, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
-  { id: 4, date: '2025-07-16', dots: ['warm'],          image: img4, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
-  { id: 5, date: '2025-07-19', dots: ['blue', 'warm'], image: img1, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
-  { id: 6, date: '2025-07-21', dots: ['warm', 'blue'], image: img2, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
-  { id: 7, date: '2025-07-31', dots: ['blue', 'warm'], image: img3, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
+  { id: 3, date: '2025-07-14', dots: ['warm', 'blue'], image: img1, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
+  { id: 4, date: '2025-07-14', dots: ['warm', 'blue'], image: img2, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
+  { id: 5, date: '2025-07-14', dots: ['warm', 'blue'], image: img3, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
+  { id: 6, date: '2025-07-14', dots: ['warm', 'blue'], image: img4, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
+  { id: 7, date: '2025-07-21', dots: ['warm', 'blue'], image: img2, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
+  { id: 8, date: '2025-07-31', dots: ['blue', 'warm'], image: img3, category: 'ENTERTAINMENT', title: 'Summerland at Doha Festival City', location: 'Location', time: '09:00 pm' },
 ];
 
 const eventsByDate = allEvents.reduce((acc, ev) => {
@@ -97,10 +98,10 @@ export default function UpcomingEventsSection() {
         }}
       />
 
+      <hr className="cal-divider" />
       <p className="cal-selected-label fw-bold mb-2">{label}</p>
-      <hr className="cal-divider mt-0 mb-3" />
 
-      <div className="event-list d-flex flex-column gap-2">
+      <div className="event-list scroll-fade d-flex flex-column gap-2">
         {dayEvents.length === 0 && (
           <p className="text-muted mb-0">No events on this day.</p>
         )}
@@ -108,7 +109,7 @@ export default function UpcomingEventsSection() {
           <article key={ev.id} className="event-card d-flex gap-3 p-3">
             <img src={ev.image} alt={ev.title} className="event-thumb flex-shrink-0" loading="lazy" />
             <div className="d-flex flex-column gap-1 min-w-0">
-              <span className="event-category">{ev.category}</span>
+              <span className="event-category text-uppercase">{ev.category}</span>
               <p className="event-title fw-semibold mb-0">{ev.title}</p>
               <div className="d-flex gap-3 flex-wrap">
                 <span className="event-meta d-flex align-items-center gap-1">

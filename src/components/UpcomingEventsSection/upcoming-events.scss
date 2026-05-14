@@ -1,14 +1,9 @@
 @layer components {
 
   // ── DayPicker reset + layout ───────────────────────────────
-  .rdp-wrap {
-    margin: 0;
-    width: 100%;
-  }
-
+  .rdp-wrap  { margin: 0; width: 100%; position: relative; }
   .rdp-months { width: 100%; }
-
-  .rdp-month { width: 100%; }
+  .rdp-month  { width: 100%; }
 
   .rdp-caption {
     display: flex;
@@ -18,79 +13,69 @@
   }
 
   .rdp-caption-label {
-    @include fluid-steps(font-size, (12px, 13px, 14px));
+    @include fluid-steps(font-size, (16px, 17px, 18px));
     font-weight: 700;
     color: var(--color-accent-blue);
   }
 
   .rdp-nav {
     display: flex;
-    gap: 12px;
+    gap: 8px;
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
   }
 
   .rdp-btn-prev,
   .rdp-btn-next {
-    @include fluid-steps((width, height), (20px, 21px, 22px));
+    @include fluid-steps((height), (28px, 28px, 30px));
+    @include fluid-steps((width), (43px, 43px, 45px));
     display: flex;
     align-items: center;
     justify-content: center;
-    background: transparent;
+    background: linear-gradient(#FFFFFF, #EFEFEF);
     border: none;
+    border-radius: 20px;
     cursor: pointer;
     padding: 0;
-    color: var(--color-accent-blue);
-    opacity: 0.8;
-    transition: opacity 0.15s;
-    &:hover { opacity: 1; }
+    transition: background 0.15s;
+    &:hover { background: var(--color-bg-hover); }
 
-    // hide default chevron SVG, show our own via mask
     svg { display: none; }
 
     &::before {
       content: '';
       display: block;
-      width: 100%;
-      height: 100%;
-      background: var(--color-accent-blue);
+      @include fluid-steps((width, height), (8px, 9px, 10px));
+      background: var(--color-black);
       -webkit-mask: url('../../assets/images/end-arrow-icon.svg') center / contain no-repeat;
               mask: url('../../assets/images/end-arrow-icon.svg') center / contain no-repeat;
     }
   }
 
   .rdp-btn-prev::before {
-    -webkit-mask-image: url('../../assets/images/start-arrow-icon.svg');
-            mask-image: url('../../assets/images/start-arrow-icon.svg');
+    -webkit-mask: url('../../assets/images/start-arrow-icon.svg') center / contain no-repeat;
+            mask: url('../../assets/images/start-arrow-icon.svg') center / contain no-repeat;
     html[dir='rtl'] & { transform: scaleX(-1); }
   }
 
   .rdp-btn-next::before {
-    -webkit-mask-image: url('../../assets/images/end-arrow-icon.svg');
-            mask-image: url('../../assets/images/end-arrow-icon.svg');
     html[dir='rtl'] & { transform: scaleX(-1); }
   }
 
   // ── Calendar grid ──────────────────────────────────────────
-  .rdp-grid {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  .rdp-weekdays {}
+  .rdp-grid { width: 100%; border-collapse: collapse; }
 
   .rdp-weekday {
-    @include fluid-steps(font-size, (13px, 14px, 16px));
+    @include fluid-steps(font-size, (18px, 19px, 20px));
     font-weight: 700;
     color: var(--color-accent-blue);
     text-align: center;
     padding-block-end: 8px;
+    abbr { text-decoration: none; }
   }
 
-  .rdp-week {}
-
-  .rdp-day {
-    text-align: center;
-    padding: 4px 0;
-  }
+  .rdp-day { text-align: center; padding: 3px 0; }
 
   // ── Day button ─────────────────────────────────────────────
   .cal-day-btn {
@@ -107,7 +92,7 @@
 
   .cal-day-num {
     @include fluid-steps((width, height), (22px, 23px, 24px));
-    @include fluid-steps(font-size, (12px, 13px, 14px));
+    @include fluid-steps(font-size, (14px, 15px, 16px));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -118,65 +103,43 @@
     transition: background 0.15s, color 0.15s;
   }
 
-  .cal-day-btn:hover:not(.is-selected) .cal-day-num {
-    background: var(--color-bg-subtle);
-  }
+  .cal-day-btn:hover:not(.is-selected) .cal-day-num { background: var(--color-bg-subtle); }
 
   .cal-day-btn.is-selected .cal-day-num,
   .cal-day-btn.is-today .cal-day-num {
     background: var(--color-accent-blue);
     color: var(--color-white);
     font-weight: 700;
+    padding:16px;
   }
 
-  .cal-day-btn.is-outside .cal-day-num {
-    opacity: 0.4;
-  }
+  .cal-day-btn.is-outside .cal-day-num { opacity: 0.4; }
 
   // ── Event dots ─────────────────────────────────────────────
-  .cal-day-dots {
-    display: flex;
-    gap: 2.5px;
-  }
+  .cal-day-dots { display: flex; gap: 2.5px; }
 
   .cal-dot {
     @include fluid-steps((width, height), (4px, 4px, 4.5px));
     border-radius: var(--radius-full);
     display: block;
     flex-shrink: 0;
-
     &--warm { background: #a29475; }
     &--blue { background: var(--color-accent-blue); }
   }
 
   // ── Selected date label + divider ──────────────────────────
   .cal-selected-label {
-    @include fluid-steps(font-size, (12px, 13px, 14px));
+    @include fluid-steps(font-size, (16px, 17px, 18px));
     color: var(--color-accent-blue);
   }
 
-  .cal-divider {
-    border-color: var(--color-border);
-    opacity: 1;
-  }
+  .cal-divider { border-color: var(--color-border); opacity: 1; @include fluid-steps((margin-block), (12px, 26px, 32px)); }
 
-  // ── Events list ────────────────────────────────────────────
-  .event-list {
-    max-height: 480px;
-    overflow-y: scroll;
-    scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
-    padding-inline-end: 4px;
-
-    &::-webkit-scrollbar          { width: 6px; }
-    &::-webkit-scrollbar-track    { border-radius: 10px; background: transparent; }
-    &::-webkit-scrollbar-thumb    { border-radius: 10px; background: transparent; transition: background 0.3s ease; }
-    &:hover { scrollbar-color: rgba(0, 0, 0, 0.4) transparent; }
-    &:hover::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.4); }
-  }
+  // ── Events list — scroll handled by .scroll-fade ───────────
+  .event-list { max-height: 480px; }
 
   .event-card {
-    background: rgba(13, 66, 97, 0.05);
+    background: var(--color-bg-subtle);
     border-radius: var(--radius-2xl);
   }
 
@@ -194,23 +157,23 @@
     color: var(--color-accent-blue);
     border-radius: var(--radius-full);
     font-weight: 500;
-    @include fluid-steps(font-size, (10px, 11px, 12px));
-    padding: 4px 12px;
+    @include fluid-steps(font-size, (12px, 13px, 14px));
+    padding: 8px 12px;
   }
 
   .event-title {
-    @include fluid-steps(font-size, (12px, 13px, 14px));
-    color: #292d32;
+    @include fluid-steps(font-size, (16px, 17px, 18px));
+    color: var(--color-text-dark);
     line-height: 1.4;
   }
 
   .event-meta {
-    @include fluid-steps(font-size, (10px, 11px, 12px));
+    @include fluid-steps(font-size, (14px, 15px, 16px));
     color: rgba(35, 31, 32, 0.5);
   }
 
   .event-meta-icon {
-    @include fluid-steps((width, height), (14px, 15px, 16px));
+    @include fluid-steps((width, height), (18px, 19px, 20px));
     flex-shrink: 0;
   }
 }
