@@ -129,11 +129,16 @@
   }
 
   .custom-next {
-    inset-inline-end: -20px;
+    inset-inline-end: -45px;
   }
 
   .custom-prev {
-    inset-inline-start: -20px;
+    inset-inline-start: -45px;
+  }
+
+  html[dir='rtl'] & {
+    .custom-next img,
+    .custom-prev img { transform: scaleX(-1); }
   }
 
   .swiper-scrollbar {

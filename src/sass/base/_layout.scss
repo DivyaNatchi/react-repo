@@ -25,6 +25,20 @@
     margin-bottom: 12px;
   }
 
+  // Reusable pill button for use on dark/colored backgrounds.
+  // Compose with padding via Bootstrap (px-4 py-2 etc.)
+  .btn-white {
+    display: inline-block;
+    background: var(--color-white);
+    color: var(--color-primary);
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    &:hover { opacity: 0.88; }
+  }
+
   // ── Legacy inner-page shell ────────────────────────────────
   .app-shell {
     width: min(960px, calc(100% - 32px));

@@ -1,0 +1,42 @@
+@layer components {
+  .tool-card {
+    background: var(--color-white);
+    border: 1px solid rgba(67, 76, 104, 0.08);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: opacity 0.15s;
+    &:hover { opacity: 0.8; }
+  }
+
+  .tool-icon-box {
+    @include fluid-steps((width, height), (48px, 52px, 57px));
+    background: rgba(234, 238, 246, 0.4);
+    border-radius: var(--radius-xl);
+    flex-shrink: 0;
+    aspect-ratio: 1;
+
+    .icon-mask {
+      @include fluid-steps((width, height), (24px, 26px, 29px));
+      display: block;
+      background: linear-gradient(160deg, var(--color-accent-blue) 13.27%, #12223F 100%);
+      -webkit-mask: var(--icon-src) center / contain no-repeat;
+              mask: var(--icon-src) center / contain no-repeat;
+    }
+  }
+
+  .tool-label {
+    @include fluid-steps(font-size, (11px, 12px, 13px));
+    color: var(--color-navy);
+  }
+
+  .tool-arrow {
+    @include fluid-steps((width, height), (14px, 15px, 16px));
+    display: inline-block;
+    flex-shrink: 0;
+    background: linear-gradient(160deg, var(--color-accent-blue) 13.27%, #12223F 100%);
+    -webkit-mask: var(--icon-src) center / contain no-repeat;
+            mask: var(--icon-src) center / contain no-repeat;
+
+    html[dir='rtl'] & { transform: scaleX(-1); }
+  }
+}

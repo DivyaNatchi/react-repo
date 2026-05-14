@@ -35,6 +35,8 @@
     -webkit-mask-size: contain;
     -webkit-mask-repeat: no-repeat;
     -webkit-mask-position: center;
+
+    html[dir='rtl'] & { transform: scaleX(-1); }
   }
 
   // ── Day strip ─────────────────────────────────────────────

@@ -1,0 +1,16 @@
+@layer components {
+  .training-section {
+    background: var(--color-primary);
+
+    &.section-card { background: var(--color-primary); }
+  }
+
+  .training-illustration {
+    @include fluid-steps((width, height), (140px, 160px, 180px));
+    object-fit: contain;
+  }
+
+  .training-desc {
+    @include fluid-steps(font-size, (11px, 12px, 13px));
+  }
+}
