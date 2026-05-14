@@ -9,7 +9,9 @@
   }
 
   h1, h2, h3, h4, h5, h6 { margin-top: 0; font-weight: 600; }
-  p { margin-top: 0; }
+  h2 { @include fluid-steps(font-size, (22px, 26px, 30px)); }
+  h3 { @include fluid-steps(font-size, (15px, 17px, 20px)); }
+  p { font-size: 14px; margin-top: 0; }
   a { text-decoration: none; color: inherit; }
   button { font: inherit; cursor: pointer; border: none; background: none; }
   img { display: block; max-width: 100%; }

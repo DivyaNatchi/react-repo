@@ -1,11 +1,35 @@
 import WelcomeSection from '../components/WelcomeSection';
+import CalendarWidget from '../components/CalendarWidget';
 import LatestNewsSection from '../components/LatestNewsSection';
+import WorldClockWidget from '../components/WorldClockWidget';
+import LinksOfInterestSection from '../components/LinksOfInterestSection';
+import DocumentsSection from '../components/DocumentsSection';
 
 export default function HomePage() {
   return (
     <div className="d-flex flex-column gap-3">
       <WelcomeSection />
       <LatestNewsSection />
+
+      <div className="row flex-lg-row flex-column g-3 align-items-stretch">
+        <div className="col-12 col-lg-6">
+          <CalendarWidget />
+        </div>
+        <div className="col-12 col-lg-6">
+          <WorldClockWidget />
+        </div>
+      </div>
+
+      
+
+      <div className="d-flex flex-lg-row flex-column gap-3">
+        <div className="flex-grow-1 min-w-0">
+          <LinksOfInterestSection />
+        </div>
+        <div className="flex-grow-1 min-w-0">
+          <DocumentsSection />
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,95 @@
+@layer components {
+
+  // ── Header ────────────────────────────────────────────────
+
+  .month-pill {
+    padding: 6px 16px;
+
+    .month-label {
+      @include fluid-steps(font-size, (12px, 13px, 14px));
+      opacity: 0.6;
+    }
+  }
+
+  .cal-nav-btn {
+    @include fluid-steps((width, height), (28px, 34px, 40px));
+    background: var(--color-bg-muted);
+    cursor: pointer;
+    transition: background 0.15s;
+
+    &:hover { background: var(--color-bg-hover); }
+  }
+
+  .cal-header-icon {
+    @include fluid-steps((width, height), (12px, 14px, 16px));
+  }
+
+  .cal-nav-icon {
+    @include fluid-steps((width, height), (12px, 14px, 16px));
+    background-color: var(--color-text-primary);
+    mask-image: var(--icon-url);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-image: var(--icon-url);
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+  }
+
+  // ── Day strip ─────────────────────────────────────────────
+  .calendar-dates {
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .date-item {
+    cursor: pointer;
+
+    .date-num-box {
+      @include fluid-steps((width, height), (24px, 38px, 46px));
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      @include fluid-steps(font-size, (13px, 14px, 16px));
+      color: var(--color-text-primary);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .date-day {
+      @include fluid-steps(font-size, (10px, 11px, 12px));
+      color: var(--color-text-primary);
+      opacity: 0.5;
+    }
+
+    &:hover .date-num-box { background: rgba(47, 88, 165, 0.06); }
+
+    &.active {
+      .date-num-box {
+        background: var(--color-accent-blue);
+        border-color: var(--color-accent-blue);
+        color: var(--color-white);
+        font-weight: var(--font-bold);
+      }
+      .date-day { opacity: 1; color: var(--color-accent-blue); }
+    }
+  }
+
+  // ── Event cards ───────────────────────────────────────────
+  .meeting-label {
+    @include fluid-steps(font-size, (10px, 11px, 12px));
+    opacity: 0.7;
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .meeting-time-badge {
+    @include fluid-steps(font-size, (10px, 11px, 12px));
+    background: rgba(162, 148, 117, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    opacity: 0.7;
+  }
+
+  .meeting-title {
+    @include fluid-steps(font-size, (12px, 13px, 14px));
+  }
+}

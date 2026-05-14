@@ -10,10 +10,14 @@
     "orange":       var(--color-accent-orange),
     "blue":         var(--color-accent-blue),
     "teal":         var(--color-teal),
-    "text-dark":    var(--color-text-dark),
-    "text-muted":   var(--color-text-muted),
+    "dark":         var(--color-text-dark),
+    "muted":        var(--color-text-muted),
     "white":        var(--color-white),
     "black":        var(--color-black),
+    "subtle":       var(--color-bg-subtle),
+    "muted-ui":     var(--color-bg-muted),
+    "rose":         var(--color-bg-rose),
+    "warm":         var(--color-bg-warm),
   );
 
   @each $name, $color in $color-map {

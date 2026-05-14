@@ -1,0 +1,19 @@
+@layer components {
+  .world-clock .tile-card {
+    @include fluid-steps(padding, (12px, 16px, 20px));
+  }
+
+  .clock-hours {
+    @include fluid-steps(font-size, (18px, 21px, 24px));
+    line-height: 1;
+  }
+
+  .clock-ampm {
+    @include fluid-steps(font-size, (9px, 10px, 11px));
+  }
+
+  .clock-location,
+  .clock-meta {
+    @include fluid-steps(font-size, (10px, 11px, 12px));
+  }
+}

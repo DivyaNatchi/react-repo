@@ -1,6 +1,5 @@
 import './latest-news.scss';
 import { Swiper, SwiperSlide } from 'swiper/react';
-// Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/scrollbar';
@@ -9,9 +8,6 @@ import { Navigation, Scrollbar } from 'swiper/modules';
 import swiperPrevIcon from '../../assets/images/swiper-prev.svg';
 import swiperNextIcon from '../../assets/images/swiper-next.svg';
 import linkIcon from '../../assets/images/link-Icon.svg';
-
-
-
 
 const newsItems = [
   {
@@ -43,13 +39,11 @@ export default function LatestNewsSection() {
 
   return (
     <section className="news-section section-card" aria-labelledby="latest-news-title">
-      <h3 className="fw-semibold mb-3" id="latest-news-title">Latest News</h3>
+      <h3 className="fw-bold mb-3" id="latest-news-title">Latest News</h3>
       <div className="news-container">
         <Swiper className='news-swiper'
           spaceBetween={20}
-          scrollbar={{
-            hide: true,
-          }}
+          scrollbar={{ hide: true }}
           slidesPerView={1}
           navigation={{
             prevEl: '.custom-prev',
@@ -64,19 +58,19 @@ export default function LatestNewsSection() {
                   <img src={main.image} alt={main.title} className="news-image" />
                   <div className="px-0 pb-0 pt-0 px-xl-3">
                     <p className="news-author mb-2">{main.author} &bull; {main.date}</p>
-                    <h4 className="news-title mb-2 fw-bold">{main.title} <img src={linkIcon} alt="" /></h4>
-                    <p className="news-excerpt">{main.excerpt}</p>
+                    <h4 className="news-title fw-semibold text-dark mb-2">{main.title} <img src={linkIcon} alt="" /></h4>
+                    <p className="news-excerpt text-muted">{main.excerpt}</p>
                   </div>
                 </article>
 
                 <div className="d-flex flex-column row-gap-4">
                   {sides.map((item) => (
                     <article key={item.id} className="news-card-small d-flex gap-3 align-items-start flex-wrap flex-lg-nowrap">
-                      <img src={item.image} alt={item.title} className="news-thumb" />
+                      <img src={item.image} alt={item.title} className="news-thumb flex-shrink-0" />
                       <div className="flex-grow-1 min-w-0">
-                        <p className="news-author mb-2">{item.author} &bull; {item.date}</p>
-                        <h4 className="news-title mb-2">{item.title}</h4>
-                        <p className="news-excerpt">{item.excerpt}</p>
+                        <p className="news-author fw-semibold mb-2">{item.author} &bull; {item.date}</p>
+                        <h4 className="news-title fw-semibold text-dark mb-2">{item.title}</h4>
+                        <p className="news-excerpt text-muted">{item.excerpt}</p>
                       </div>
                     </article>
                   ))}
@@ -92,19 +86,19 @@ export default function LatestNewsSection() {
                   <img src={main.image} alt={main.title} className="news-image" />
                   <div className="p-3 pt-0">
                     <p className="news-author mb-2">{main.author} &bull; {main.date}</p>
-                    <h4 className="news-title mb-2">{main.title} <img src={linkIcon} alt="" /></h4>
-                    <p className="news-excerpt">{main.excerpt}</p>
+                    <h4 className="news-title fw-semibold text-dark mb-2">{main.title} <img src={linkIcon} alt="" /></h4>
+                    <p className="news-excerpt text-muted">{main.excerpt}</p>
                   </div>
                 </article>
 
                 <div className="d-flex flex-column row-gap-4">
                   {sides.map((item) => (
                     <article key={item.id} className="news-card-small d-flex gap-3 align-items-start flex-wrap flex-lg-nowrap">
-                      <img src={item.image} alt={item.title} className="news-thumb" />
+                      <img src={item.image} alt={item.title} className="news-thumb flex-shrink-0" />
                       <div className="flex-grow-1 min-w-0">
-                        <p className="news-author mb-2">{item.author} &bull; {item.date}</p>
-                        <h4 className="news-title mb-2 fw-bold">{item.title}</h4>
-                        <p className="news-excerpt">{item.excerpt}</p>
+                        <p className="news-author fw-semibold mb-2">{item.author} &bull; {item.date}</p>
+                        <h4 className="news-title fw-semibold text-dark mb-2">{item.title}</h4>
+                        <p className="news-excerpt text-muted">{item.excerpt}</p>
                       </div>
                     </article>
                   ))}
@@ -120,19 +114,19 @@ export default function LatestNewsSection() {
                   <img src={main.image} alt={main.title} className="news-image" />
                   <div className="p-3 pt-0">
                     <p className="news-author mb-2">{main.author} &bull; {main.date}</p>
-                    <h4 className="news-title mb-2">{main.title} <img src={linkIcon} alt="" /></h4>
-                    <p className="news-excerpt">{main.excerpt}</p>
+                    <h4 className="news-title fw-semibold text-dark mb-2">{main.title} <img src={linkIcon} alt="" /></h4>
+                    <p className="news-excerpt text-muted">{main.excerpt}</p>
                   </div>
                 </article>
 
                 <div className="d-flex flex-column row-gap-4">
                   {sides.map((item) => (
                     <article key={item.id} className="news-card-small d-flex gap-2 align-items-start flex-wrap flex-lg-nowrap">
-                      <img src={item.image} alt={item.title} className="news-thumb" />
+                      <img src={item.image} alt={item.title} className="news-thumb flex-shrink-0" />
                       <div className="flex-grow-1 min-w-0">
-                        <p className="news-author mb-2">{item.author} &bull; {item.date}</p>
-                        <h4 className="news-title mb-2">{item.title}</h4>
-                        <p className="news-excerpt">{item.excerpt}</p>
+                        <p className="news-author fw-semibold mb-2">{item.author} &bull; {item.date}</p>
+                        <h4 className="news-title fw-semibold text-dark mb-2">{item.title}</h4>
+                        <p className="news-excerpt text-muted">{item.excerpt}</p>
                       </div>
                     </article>
                   ))}
@@ -142,8 +136,8 @@ export default function LatestNewsSection() {
           </SwiperSlide>
         </Swiper>
         <div className="custom-navigation d-flex gap-3 mb-4">
-          <button className="custom-prev shadow-sm"><img src={swiperPrevIcon} alt="swiper previous" /></button>
-          <button className="custom-next shadow-sm"><img src={swiperNextIcon} alt="swiper next" /></button>
+          <button className="custom-prev d-flex align-items-center justify-content-center rounded-circle text-dark shadow-sm"><img src={swiperPrevIcon} alt="swiper previous" /></button>
+          <button className="custom-next d-flex align-items-center justify-content-center rounded-circle text-dark shadow-sm"><img src={swiperNextIcon} alt="swiper next" /></button>
         </div>
       </div>
     </section>
