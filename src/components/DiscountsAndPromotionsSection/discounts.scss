@@ -1,0 +1,72 @@
+@layer components {
+  .discount-promotions-section {
+
+    .view-all-btn {
+      background-color: var(--color-accent-orange);
+      @include fluid-steps(padding-block, (6px, 7px, 8px));
+      padding-inline: 16px;
+      color: var(--color-white);
+      border-radius: var(--radius-md);
+    }
+
+    .list-item {
+      max-width: 290px;
+      width: 100%;
+      display: block;
+      overflow: hidden;
+
+      .image {
+        aspect-ratio: 290/325;
+        border-radius: var(--radius-2xl);
+        overflow: hidden;
+        max-height: 325px;
+
+        img {
+          object-fit: cover;
+          height: 100%;
+          width: 100%;
+        }
+      }
+
+      .content {
+        position: absolute;
+        inset-block-end: 16px;
+        inset-inline-start: 20px;
+        width: calc(100% - 40px);
+        background-color: var(--color-white);
+        z-index: var(--z-raised);
+        padding: 10px;
+        border-radius: var(--radius-lg);
+
+        .title {
+          @include fluid-steps(font-size, (11px, 11px, 12px));
+          color: rgba(61, 54, 52, 0.6); // var(--color-text-warm) at 60%
+        }
+
+        .offer {
+          @include fluid-steps(font-size, (16px, 17px, 18px));
+        }
+
+        .end-date {
+          @include fluid-steps(font-size, (11px, 11px, 12px));
+          color: rgba(61, 54, 52, 0.4); // var(--color-text-warm) at 40%
+        }
+
+        .discount-date {
+          @include fluid-steps(font-size, (11px, 11px, 12px));
+          color: var(--color-text-warm);
+        }
+      }
+    }
+
+    .discount-swiper {
+      .swiper-wrapper {
+        transition-timing-function: linear !important;
+      }
+
+      .swiper-slide {
+        max-width: 290px;
+      }
+    }
+  }
+}

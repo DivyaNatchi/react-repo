@@ -6,6 +6,7 @@ import LinksOfInterestSection from '../components/LinksOfInterestSection';
 import DocumentsSection from '../components/DocumentsSection';
 import TrainingAndDevelopmentSection from '../components/TrainingAndDevelopmentSection';
 import MicrosoftToolsSection from '../components/MicrosoftToolsSection';
+import DiscountsAndPromotionsSection from '../components/DiscountsAndPromotionsSection';
 
 export default function HomePage() {
   return (
@@ -39,6 +40,8 @@ export default function HomePage() {
           <MicrosoftToolsSection />
         </div>
       </div>
+
+      <DiscountsAndPromotionsSection />
 
     </div>
   );

@@ -1,0 +1,161 @@
+@layer components {
+  .staff-directory-section {
+    border-radius: 20px;
+    box-shadow: 0px 0.17px 3.33px 0px rgba(0, 0, 0, 0.06);
+    position: relative;
+    padding: 30px;
+    overflow: hidden;
+
+    // ── Decorative background (staff-bg image) ────────────────
+    &::after {
+      position: absolute;
+      content: "";
+      height: 100%;
+      width: 100%;
+      inset-block-start: -20px;
+      inset-inline-start: 0;
+      background-image: url('../../assets/images/staff-bg.svg');
+      background-size: cover;
+      background-position: center center;
+    }
+
+    // ── Curved gradient header shape ──────────────────────────
+    &::before {
+      position: absolute;
+      content: "";
+      height: 119px;
+      width: 100%;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%232F58A5'/%3E%3Cstop offset='100%25' stop-color='%2312223F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,0 L100,0 L100,100 Q75,75 50,75 Q25,75 0,100 Z' fill='url(%23g)'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    }
+
+    // ── Inner content sits above pseudo-elements ──────────────
+    .inner-content {
+      position: relative;
+      z-index: var(--z-raised);
+
+      h3 {
+        @include fluid-steps(font-size, (16px, 18px, 20px));
+      }
+    }
+
+    // ── Search form ───────────────────────────────────────────
+    form {
+      position: relative;
+      height: 50px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 10px;
+        inset-block-start: 12px;
+        width: 20px;
+        height: 20px;
+        background-color: #926D92;
+        -webkit-mask: url('../../assets/images/search-icon.svg') center / contain no-repeat;
+                mask: url('../../assets/images/search-icon.svg') center / contain no-repeat;
+      }
+
+      input {
+        padding-inline-start: 40px;
+        min-height: 50px;
+        outline: none;
+        box-shadow: none;
+        border: none;
+
+        &::placeholder {
+          color: #434C68;
+          @include fluid-steps(font-size, (12px, 13px, 14px));
+          opacity: 0.6;
+        }
+      }
+    }
+
+    // ── Staff card ────────────────────────────────────────────
+    .staff-block {
+      text-align: center;
+
+      .staff-img {
+        @include fluid-steps((width, height), (72px, 82px, 92px));
+        border-radius: var(--radius-full);
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+      }
+
+      .name {
+        @include fluid-steps(font-size, (16px, 18px, 20px));
+        color: var(--color-text-dark);
+      }
+
+      ul.staff-info {
+        li {
+          @include fluid-steps(font-size, (12px, 13px, 14px));
+          color: var(--color-text-dark);
+          position: relative;
+
+          &::before {
+            position: absolute;
+            inset-inline-start: 7px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3.33px;
+            height: 3.33px;
+            background-color: var(--color-accent-blue);
+            aspect-ratio: 1 / 1;
+            border-radius: var(--radius-full);
+          }
+
+          &:not(:first-child) {
+            padding-inline-start: 16px;
+            &::before { content: ""; }
+          }
+        }
+      }
+    }
+
+    // ── Swiper nav buttons ────────────────────────────────────
+    .custom-next,
+    .custom-prev {
+      color: var(--color-text-dark);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      background: var(--color-bg-muted);
+      top: 40%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      position: absolute;
+      z-index: var(--z-raised);
+      transition: background 0.15s;
+
+      &:hover { background: var(--color-bg-hover); }
+    }
+
+    .custom-next { inset-inline-end: -20px; }
+    .custom-prev { inset-inline-start: -20px; }
+
+    .custom-next img,
+    .custom-prev img {
+      html[dir='rtl'] & { transform: scaleX(-1); }
+    }
+
+    // ── View all button ───────────────────────────────────────
+    .view-all-btn {
+      background-color: var(--color-accent-orange);
+      @include fluid-steps(padding-block, (8px, 12px, 16px));
+      padding-inline: 16px;
+      color: var(--color-white);
+      border-radius: var(--radius-lg);
+    }
+  }
+}

@@ -136,7 +136,7 @@
   .cal-divider { border-color: var(--color-border); opacity: 1; @include fluid-steps((margin-block), (12px, 26px, 32px)); }
 
   // ── Events list — scroll handled by .scroll-fade ───────────
-  .event-list { max-height: 480px; }
+  .event-list { @include fluid-steps(max-height, (560px, 800px, 880px)); }
 
   .event-card {
     background: var(--color-bg-subtle);

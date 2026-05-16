@@ -5,6 +5,10 @@ import EmployeeDirectoryPage from './pages/EmployeeDirectoryPage';
 import TrainingPage from './pages/TrainingPage';
 import DiscountsPage from './pages/DiscountsPage';
 import UpcomingEventsSection from './components/UpcomingEventsSection';
+import ApplicationsSection from './components/ApplicationsSection';
+import StaffDirectorySection from './components/StaffDirectorySection';
+import ReportIssueSection from './components/ReportIssueSection';
+import UsefulContactsSection from './components/UsefulContactsSection';
 
 const pageMap = {
   home: { component: HomePage, hasRightSidebar: true },
@@ -16,7 +20,11 @@ const pageMap = {
 function HomeRightSidebar() {
   return (
     <>
-      <UpcomingEventsSection />
+      <UpcomingEventsSection />      
+      <ApplicationsSection />
+      <StaffDirectorySection />
+      <ReportIssueSection />
+      <UsefulContactsSection />
     </>
   );
 }

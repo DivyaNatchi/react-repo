@@ -58,7 +58,9 @@ export default function LatestNewsSection() {
                   <img src={main.image} alt={main.title} className="news-image" />
                   <div className="px-0 pb-0 pt-0 px-xl-3">
                     <p className="news-author mb-2">{main.author} &bull; {main.date}</p>
-                    <h4 className="news-title fw-semibold text-dark mb-2">{main.title} <img src={linkIcon} alt="" /></h4>
+                    <a href="">
+                      <h4 className="news-title fw-semibold text-dark mb-2">{main.title} <img src={linkIcon} alt="" /></h4>
+                    </a>
                     <p className="news-excerpt text-muted">{main.excerpt}</p>
                   </div>
                 </article>
@@ -69,7 +71,9 @@ export default function LatestNewsSection() {
                       <img src={item.image} alt={item.title} className="news-thumb flex-shrink-0" />
                       <div className="flex-grow-1 min-w-0">
                         <p className="news-author fw-semibold mb-2">{item.author} &bull; {item.date}</p>
-                        <h4 className="news-title fw-semibold text-dark mb-2">{item.title}</h4>
+                        <a href="">
+                          <h4 className="news-title fw-semibold text-dark mb-2">{item.title}</h4>
+                        </a>
                         <p className="news-excerpt text-muted">{item.excerpt}</p>
                       </div>
                     </article>
@@ -86,7 +90,9 @@ export default function LatestNewsSection() {
                   <img src={main.image} alt={main.title} className="news-image" />
                   <div className="p-3 pt-0">
                     <p className="news-author mb-2">{main.author} &bull; {main.date}</p>
-                    <h4 className="news-title fw-semibold text-dark mb-2">{main.title} <img src={linkIcon} alt="" /></h4>
+                    <a href="">
+                      <h4 className="news-title fw-semibold text-dark mb-2">{main.title} <img src={linkIcon} alt="" /></h4>
+                    </a>
                     <p className="news-excerpt text-muted">{main.excerpt}</p>
                   </div>
                 </article>
@@ -97,7 +103,9 @@ export default function LatestNewsSection() {
                       <img src={item.image} alt={item.title} className="news-thumb flex-shrink-0" />
                       <div className="flex-grow-1 min-w-0">
                         <p className="news-author fw-semibold mb-2">{item.author} &bull; {item.date}</p>
-                        <h4 className="news-title fw-semibold text-dark mb-2">{item.title}</h4>
+                        <a href="">
+                          <h4 className="news-title fw-semibold text-dark mb-2">{item.title}</h4>
+                        </a>
                         <p className="news-excerpt text-muted">{item.excerpt}</p>
                       </div>
                     </article>

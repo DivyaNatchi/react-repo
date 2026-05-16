@@ -1,0 +1,30 @@
+@layer components {
+
+  .apps-row {
+    @include fluid-steps(gap, (10px, 12px, 13px));
+  }
+
+  .app-tile {
+    background: var(--color-white);
+    border: 0.8px solid rgba(67, 76, 104, 0.08);
+    box-shadow: 0px 3px 16px rgba(53, 79, 107, 0.04);
+    border-radius: var(--radius-xl);
+    @include fluid-steps(min-height, (96px, 104px, 112px));
+    @include fluid-steps(padding, (16px, 20px, 24px));
+    cursor: pointer;
+    transition: box-shadow 0.15s;
+
+    &:hover { box-shadow: var(--shadow-md); }
+  }
+
+  .app-tile-icon {
+    @include fluid-steps((width, height), (24px, 26px, 28px));
+    flex-shrink: 0;
+  }
+
+  .app-tile-name {
+    @include fluid-steps(font-size, (12px, 13px, 14px));
+    color: var(--color-text-dark);
+    line-height: var(--leading-snug);
+  }
+}
