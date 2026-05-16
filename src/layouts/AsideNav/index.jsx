@@ -1,18 +1,12 @@
 import './aside-nav.scss';
-import categoryIcon      from '../../assets/images/category-icon.svg';
-import peopleIcon        from '../../assets/images/people-icon.svg';
-import noteFavoriteIcon  from '../../assets/images/note-favorite-icon.svg';
-import alertIcon         from '../../assets/images/alert-icon.svg';
-import docIcon           from '../../assets/images/doc-icon.svg';
-import meetingIcon       from '../../assets/images/meeting-icon.svg';
 
 const navItems = [
-  { id: 'home',      label: 'ESS redirect button',   icon: categoryIcon },
-  { id: 'directory', label: 'Employee Directory',     icon: peopleIcon },
-  { id: 'training',  label: 'Training & Development', icon: noteFavoriteIcon },
-  { id: 'discounts', label: 'Discounts & Offers',     icon: alertIcon },
-  { id: 'documents', label: 'Employee Documents',     icon: docIcon },
-  { id: 'meetings',  label: 'Meeting Room Booking',   icon: meetingIcon },
+  { id: 'home',      label: 'ESS redirect button',   iconClass: 'category'      },
+  { id: 'directory', label: 'Employee Directory',     iconClass: 'people'        },
+  { id: 'training',  label: 'Training & Development', iconClass: 'note-favorite' },
+  { id: 'discounts', label: 'Discounts & Offers',     iconClass: 'alert'         },
+  { id: 'documents', label: 'Employee Documents',     iconClass: 'doc'           },
+  { id: 'meetings',  label: 'Meeting Room Booking',   iconClass: 'meeting'       },
 ];
 
 export default function AsideNav({ activePage, onNavigate, isOpen, onClose }) {
@@ -42,8 +36,7 @@ export default function AsideNav({ activePage, onNavigate, isOpen, onClose }) {
           aria-current={activePage === item.id ? 'page' : undefined}
         >
           <span
-            className="nav-icon flex-shrink-0"
-            style={{ '--icon-url': `url(${item.icon})` }}
+            className={`nav-icon nav-icon--${item.iconClass} flex-shrink-0`}
             aria-hidden="true"
           />
           {item.label}

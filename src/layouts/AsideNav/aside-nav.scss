@@ -1,13 +1,11 @@
 @layer components {
   .aside-nav {
     width: $sidebar-width;
-    // background: var(--color-bg-main);
-    // border-inline-end: 1px solid var(--color-border);
     flex-shrink: 0;
-    overflow: hidden; // prevent content spill; mobile drawer scrolls internally if needed
+    overflow: hidden;
     padding: 20px 12px;
 
-    // ── Mobile / tablet drawer (below lg = 1024px) ──────────
+    // ── Mobile / tablet drawer (below lg) ─────────────────────
     @media (max-width: 1023.98px) {
       position: fixed;
       inset-block: 0;
@@ -18,38 +16,36 @@
 
       &.is-open { transform: translateX(0); }
 
-      // RTL: nav slides from the end side
       [dir="rtl"] & {
         transform: translateX(110%);
         &.is-open { transform: translateX(0); }
       }
     }
 
-    // ── Nav header row (label + close button) ──────────────
+    // ── Nav header ─────────────────────────────────────────────
     .nav-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-      padding: 0 8px;
+      margin-block-end: 10px;
+      padding-inline: 8px;
     }
 
     .nav-menu-label {
-      font-size: $font-size-xs;
+      @include fluid-steps(font-size, (10px, 11px, 12px));
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--color-accent-blue);
-      margin-bottom: 0;
     }
 
-    // ── Close button (mobile/tablet only) ──────────────────
+    // ── Close button (mobile only) ─────────────────────────────
     .nav-close {
       display: none;
       position: relative;
-      width: rem(32);
-      height: rem(32);
-      padding: rem(6);
+      width: 32px;
+      height: 32px;
+      padding: 6px;
       background: none;
       border: none;
       cursor: pointer;
@@ -62,10 +58,10 @@
         position: absolute;
         top: 50%;
         inset-inline-start: 50%;
-        width: rem(16);
-        height: rem(2);
+        width: 16px;
+        height: 2px;
         background-color: var(--color-accent-blue);
-        border-radius: rem(2);
+        border-radius: 2px;
         translate: -50% -50%;
 
         &:first-child { rotate: 45deg; }
@@ -79,9 +75,9 @@
       }
     }
 
+    // ── Nav item ───────────────────────────────────────────────
     .nav-item {
-      border-radius: $radius-md;
-      // font-size: $font-size-sm;
+      border-radius: var(--radius-md);
       @include fluid-steps(font-size, (12px, 14px, 16px));
       font-weight: 500;
       color: var(--color-text-primary);
@@ -90,28 +86,47 @@
       width: 100%;
       text-align: start;
       padding: 9px 12px;
-      margin-bottom: 2px;
+      margin-block-end: 2px;
+      border: none;
+      background: none;
 
-      .nav-icon {
-        display: block;
-        width: 22px;
-        height: 22px;
-        background-color: var(--color-accent-blue);
-        mask-image: var(--icon-url);
-        mask-size: contain;
-        mask-repeat: no-repeat;
-        mask-position: center;
-        -webkit-mask-image: var(--icon-url);
-        -webkit-mask-size: contain;
-        -webkit-mask-repeat: no-repeat;
-        -webkit-mask-position: center;
-      }
-
-      &:hover { background: rgba(47, 88, 165, 0.06); }
-
+      &:hover  { background: rgba(47, 88, 165, 0.06); }
       &.active {
         background: var(--color-white);
-        box-shadow: $shadow-md;
+        box-shadow: var(--shadow-md);
+      }
+    }
+
+    // ── Nav icon — mask shorthand, URL rewritten by Vite ──────
+    .nav-icon {
+      display: block;
+      width: 22px;
+      height: 22px;
+      background-color: var(--color-accent-blue);
+
+      &--category {
+        -webkit-mask: url('../../assets/images/category-icon.svg') center / contain no-repeat;
+                mask: url('../../assets/images/category-icon.svg') center / contain no-repeat;
+      }
+      &--people {
+        -webkit-mask: url('../../assets/images/people-icon.svg') center / contain no-repeat;
+                mask: url('../../assets/images/people-icon.svg') center / contain no-repeat;
+      }
+      &--note-favorite {
+        -webkit-mask: url('../../assets/images/note-favorite-icon.svg') center / contain no-repeat;
+                mask: url('../../assets/images/note-favorite-icon.svg') center / contain no-repeat;
+      }
+      &--alert {
+        -webkit-mask: url('../../assets/images/alert-icon.svg') center / contain no-repeat;
+                mask: url('../../assets/images/alert-icon.svg') center / contain no-repeat;
+      }
+      &--doc {
+        -webkit-mask: url('../../assets/images/doc-icon.svg') center / contain no-repeat;
+                mask: url('../../assets/images/doc-icon.svg') center / contain no-repeat;
+      }
+      &--meeting {
+        -webkit-mask: url('../../assets/images/meeting-icon.svg') center / contain no-repeat;
+                mask: url('../../assets/images/meeting-icon.svg') center / contain no-repeat;
       }
     }
   }
