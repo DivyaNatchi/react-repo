@@ -41,11 +41,6 @@
   }
 
   // ── Day strip ─────────────────────────────────────────────
-  .calendar-dates {
-    scrollbar-width: none;
-    &::-webkit-scrollbar { display: none; }
-  }
-
   .date-item {
     cursor: pointer;
 

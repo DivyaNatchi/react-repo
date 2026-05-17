@@ -164,12 +164,12 @@
   .event-title {
     @include fluid-steps(font-size, (16px, 17px, 18px));
     color: var(--color-text-dark);
-    line-height: 1.4;
   }
 
   .event-meta {
-    @include fluid-steps(font-size, (14px, 15px, 16px));
+    @include fluid-steps(font-size, (12px, 13px, 14px));
     color: rgba(35, 31, 32, 0.5);
+    white-space: nowrap;
   }
 
   .event-meta-icon {

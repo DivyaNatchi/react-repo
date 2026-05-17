@@ -17,17 +17,18 @@ const pageMap = {
   discounts: { component: DiscountsPage, hasRightSidebar: false },
 };
 
-function HomeRightSidebar() {
+function HomeRightSidebar({ onNavigate }) {
   return (
     <>
-      <UpcomingEventsSection />      
+      <UpcomingEventsSection />
       <ApplicationsSection />
-      <StaffDirectorySection />
+      <StaffDirectorySection onNavigate={onNavigate} />
       <ReportIssueSection />
       <UsefulContactsSection />
     </>
   );
 }
+
 
 export default function App() {
   const [activePage, setActivePage] = useState('home');
@@ -39,7 +40,7 @@ export default function App() {
     <MainLayout
       activePage={activePage}
       onNavigate={setActivePage}
-      rightSidebar={page.hasRightSidebar ? <HomeRightSidebar /> : null}
+      rightSidebar={page.hasRightSidebar ? <HomeRightSidebar onNavigate={setActivePage} /> : null}
     >
       <PageComponent onNavigate={setActivePage} />
     </MainLayout>

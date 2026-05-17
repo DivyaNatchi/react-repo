@@ -104,6 +104,7 @@
   }
 
   &:hover {
+
     .custom-next,
     .custom-prev {
       opacity: 1;
@@ -129,16 +130,27 @@
   }
 
   .custom-next {
-    inset-inline-end: -45px;
+    inset-inline-end: -35px;
+
+    @include respond-to('xl') {
+      inset-inline-end: -45px;
+    }
   }
 
   .custom-prev {
-    inset-inline-start: -45px;
+    inset-inline-start: -35px;
+
+    @include respond-to('xl') {
+      inset-inline-start: -45px;
+    }
   }
 
   html[dir='rtl'] & {
+
     .custom-next img,
-    .custom-prev img { transform: scaleX(-1); }
+    .custom-prev img {
+      transform: scaleX(-1);
+    }
   }
 
   .swiper-scrollbar {

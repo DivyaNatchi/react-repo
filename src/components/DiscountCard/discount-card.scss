@@ -1,0 +1,50 @@
+@layer components {
+  .discount-card {
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .discount-card-image {
+    aspect-ratio: 290 / 325;
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .discount-card-content {
+    position: absolute;
+    inset-block-end: 16px;
+    inset-inline-start: 20px;
+    width: calc(100% - 40px);
+    background-color: var(--color-white);
+    z-index: var(--z-raised);
+    padding: 10px;
+    border-radius: var(--radius-lg);
+  }
+
+  .discount-card-provider {
+    @include fluid-steps(font-size, (11px, 11px, 12px));
+    color: rgba(61, 54, 52, 0.6);
+  }
+
+  .discount-card-title {
+    @include fluid-steps(font-size, (16px, 17px, 18px));
+    color: var(--color-text-dark);
+  }
+
+  .discount-card-expiry {
+    @include fluid-steps(font-size, (11px, 11px, 12px));
+    color: rgba(61, 54, 52, 0.4);
+  }
+
+  .discount-card-date {
+    @include fluid-steps(font-size, (11px, 11px, 12px));
+    color: var(--color-text-warm);
+  }
+}

@@ -9,7 +9,7 @@ import swiperPrevIcon from '../../assets/images/swiper-prev.svg';
 import swiperNextIcon from '../../assets/images/swiper-next.svg';
 
 
-export default function StaffDirectory() {
+export default function StaffDirectory({ onNavigate }) {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
 
@@ -69,7 +69,7 @@ export default function StaffDirectory() {
             <button ref={nextRef} className="custom-next shadow-sm"><img src={swiperNextIcon} alt="swiper next" /></button>
           </div>
         </div>
-        <a href="" className="view-all-btn w-100 d-block text-center">View All Employee</a>
+        <button type="button" className="view-all-btn w-100 d-block text-center" onClick={() => onNavigate('directory')}>View All Employee</button>
 
       </div>
     </section>

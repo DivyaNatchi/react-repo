@@ -3,32 +3,18 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import './discounts.scss';
+import DiscountCard from '../DiscountCard';
 import FileIcon from '../../assets/images/discount1.png';
 
 const slides = [
-  { id: 1, title: 'NOVO CINEMA', offer: '30% Off for Selected Movies', endDate: 'End on:', date: '24 - AUG - 2024' },
-  { id: 2, title: 'NOVO CINEMA', offer: '30% Off for Selected Movies', endDate: 'End on:', date: '24 - AUG - 2024' },
-  { id: 3, title: 'NOVO CINEMA', offer: '30% Off for Selected Movies', endDate: 'End on:', date: '24 - AUG - 2024' },
-  { id: 4, title: 'NOVO CINEMA', offer: '30% Off for Selected Movies', endDate: 'End on:', date: '24 - AUG - 2024' },
-  { id: 5, title: 'NOVO CINEMA', offer: '30% Off for Selected Movies', endDate: 'End on:', date: '24 - AUG - 2024' },
+  { id: 1, provider: 'NOVO CINEMA', title: '30% Off for Selected Movies', expiry: 'End on:', date: '24 - AUG - 2024' },
+  { id: 2, provider: 'NOVO CINEMA', title: '30% Off for Selected Movies', expiry: 'End on:', date: '24 - AUG - 2024' },
+  { id: 3, provider: 'NOVO CINEMA', title: '30% Off for Selected Movies', expiry: 'End on:', date: '24 - AUG - 2024' },
+  { id: 4, provider: 'NOVO CINEMA', title: '30% Off for Selected Movies', expiry: 'End on:', date: '24 - AUG - 2024' },
+  { id: 5, provider: 'NOVO CINEMA', title: '30% Off for Selected Movies', expiry: 'End on:', date: '24 - AUG - 2024' },
 ];
 
-function SlideCard({ item }) {
-  return (
-    <div className="list-item position-relative">
-      <div className="image w-100"><img className="img-fluid" src={FileIcon} alt="" /></div>
-      <div className="content">
-        <h5 className="title fw-semibold mb-2">{item.title}</h5>
-        <h4 className="offer fw-semibold mb-2">{item.offer}</h4>
-        <p className="end-date fw-semibold mb-0">
-          {item.endDate} <strong className="discount-date fw-bold">{item.date}</strong>
-        </p>
-      </div>
-    </div>
-  );
-}
-
-export default function DiscountPromotions() {
+export default function DiscountPromotions({ onNavigate }) {
   const [shouldScroll, setShouldScroll] = useState(false);
 
   const handleSwiper = (swiper) => {
@@ -42,7 +28,7 @@ export default function DiscountPromotions() {
     <section className="discount-promotions-section section-card mb-4">
       <div className="d-flex gap-3 align-items-center justify-content-between flex-wrap">
         <h3 className="fw-bold mb-3 mb-xl-4 mt-2">Discount and Promotions</h3>
-        <a href="" className="view-all-btn">View All</a>
+        <button type="button" className="view-all-btn" onClick={() => onNavigate('discounts')}>View All</button>
       </div>
       <Swiper
         key={shouldScroll ? 'scrolling' : 'static'}
@@ -57,7 +43,13 @@ export default function DiscountPromotions() {
       >
         {slides.map((item) => (
           <SwiperSlide key={item.id}>
-            <SlideCard item={item} />
+            <DiscountCard
+              image={FileIcon}
+              provider={item.provider}
+              title={item.title}
+              expiry={item.expiry}
+              date={item.date}
+            />
           </SwiperSlide>
         ))}
       </Swiper>

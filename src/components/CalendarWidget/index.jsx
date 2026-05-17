@@ -68,7 +68,7 @@ export default function CalendarWidget() {
       </div>
 
       {/* Day strip */}
-      <div className="calendar-dates d-flex gap-2 overflow-x-auto mb-3" role="list" aria-label="Week dates">
+      <div className="calendar-dates d-flex justify-content-between mb-3" role="list" aria-label="Week dates">
         {weekDays.map((d) => {
           const isActive = d.toDateString() === selectedDate.toDateString();
           const dayNum  = String(d.getDate()).padStart(2, '0');

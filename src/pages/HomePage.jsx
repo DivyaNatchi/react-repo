@@ -41,7 +41,7 @@ export default function HomePage({ onNavigate }) {
         </div>
       </div>
 
-      <DiscountsAndPromotionsSection />
+      <DiscountsAndPromotionsSection onNavigate={onNavigate} />
 
     </div>
   );

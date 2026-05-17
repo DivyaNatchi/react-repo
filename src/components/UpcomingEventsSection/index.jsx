@@ -111,12 +111,12 @@ export default function UpcomingEventsSection() {
             <div className="d-flex flex-column gap-1 min-w-0">
               <span className="event-category text-uppercase">{ev.category}</span>
               <p className="event-title fw-semibold mb-0">{ev.title}</p>
-              <div className="d-flex gap-3 flex-wrap">
-                <span className="event-meta d-flex align-items-center gap-1">
+              <div className="d-flex gap-1">
+                <span className="event-meta d-flex align-items-center justify-content-between">
                   <img src={LocationIcon} alt="" aria-hidden="true" className="event-meta-icon" />
                   {ev.location}
                 </span>
-                <span className="event-meta d-flex align-items-center gap-1">
+                <span className="event-meta d-flex align-items-center justify-content-between">
                   <img src={ClockIcon} alt="" aria-hidden="true" className="event-meta-icon" />
                   {ev.time}
                 </span>

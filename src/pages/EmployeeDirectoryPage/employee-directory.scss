@@ -1,61 +1,133 @@
 @layer components {
-  .filter-tab {
-    padding: 6px 14px;
-    border-radius: $radius-pill;
-    font-size: $font-size-sm;
-    font-weight: 500;
+
+  // ── Outer card ────────────────────────────────────────────
+  .directory-page {
+    background-color: var(--color-white);
+    border-radius: var(--radius-2xl);
+    box-shadow: 0px 0.17px 1.71px rgba(0, 0, 0, 0.06);
+    @include fluid-steps(padding, (20px, 24px, 30px));
+  }
+
+  // ── Search ────────────────────────────────────────────────
+  .dir-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-white);
+    border-radius: var(--radius-full);
+    box-shadow: 0px 10px 16px rgba(186, 179, 151, 0.07);
+    @include fluid-steps(min-width, (200px, 300px, 380px));
+    overflow: hidden;
+  }
+
+  .dir-search-icon {
+    position: absolute;
+    inset-inline-start: 16px;
+    flex-shrink: 0;
+    background-color: var(--color-text-dark);
+    opacity: 0.4;
+    @include fluid-steps((width, height), (14px, 15px, 16px));
+    -webkit-mask: url('../../assets/images/search-icon.svg') center / contain no-repeat;
+            mask: url('../../assets/images/search-icon.svg') center / contain no-repeat;
+  }
+
+  .dir-search-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    padding-block: 10px;
+    padding-inline: 40px 16px;
+    @include fluid-steps(font-size, (13px, 14px, 16px));
+    color: var(--color-text-dark);
+
+    &::placeholder {
+      color: var(--color-text-dark);
+      opacity: 0.6;
+    }
+  }
+
+  // ── Department filter pills ───────────────────────────────
+  .dept-filter {
+    background-color: var(--color-white);
+    border: 1px solid #eaeaea;
+    border-radius: var(--radius-pill);
+    color: var(--color-text-dark);
     cursor: pointer;
-    border: 1px solid $border-color;
-    background: $card-bg;
-    color: $text-dark;
-    transition: all 0.15s;
+    white-space: nowrap;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    @include fluid-steps(font-size, (15px, 16px, 18px));
+    @include fluid-steps(padding-block, (7px, 8px, 10px));
+    @include fluid-steps(padding-inline, (14px, 16px, 20px));
 
     &.active {
-      background: $navy;
-      color: #fff;
-      border-color: $navy;
+      background-color: var(--color-accent-blue);
+      border-color: var(--color-accent-blue);
+      color: var(--color-white);
     }
 
-    &:hover:not(.active) { background: $body-bg; }
+    &:hover:not(.active) { background-color: var(--color-bg-subtle); }
   }
 
-  .directory-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-    margin-top: 16px;
+  // ── Divider ───────────────────────────────────────────────
+  .dir-divider {
+    border: none;
+    border-block-start: 1px solid var(--color-border-muted);
+    margin-block: 0 24px;
   }
 
-  .directory-card {
-    background: $card-bg;
-    border-radius: $radius-md;
-    border: 1px solid $border-color;
+  // ── Employee card ─────────────────────────────────────────
+  .emp-card {
+    background-color: var(--color-white);
+    border: 0.84px solid rgba(67, 76, 104, 0.08);
+    border-radius: var(--radius-xl);
+    box-shadow: 0px 3px 16px rgba(53, 79, 107, 0.04);
+    @include fluid-steps(padding, (18px, 22px, 25px));
     cursor: pointer;
     transition: box-shadow 0.15s;
-    &:hover { box-shadow: $shadow-md; }
+    height: 100%;
 
-    .dir-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: $body-bg;
-      font-size: 1.8rem;
-      color: $border-color;
-    }
+    &:hover { box-shadow: 0px 6px 24px rgba(53, 79, 107, 0.10); }
+  }
 
-    .dir-name  { font-size: $font-size-sm; font-weight: 700; color: $text-dark; }
-    .dir-title { font-size: $font-size-xs; color: $text-muted; }
+  // ── Avatar ────────────────────────────────────────────────
+  .emp-avatar {
+    @include fluid-steps((width, height), (72px, 78px, 84px));
+    border-radius: var(--radius-full);
+    background-color: rgba(28, 28, 28, 0.05);
+    border: 2.4px solid var(--color-white);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
 
-    .dir-dept {
-      font-size: $font-size-xs;
-      font-weight: 600;
-      border-radius: $radius-pill;
-      padding: 2px 10px;
-      display: inline-block;
+  .emp-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
 
-      &.dept-it      { color: $it-color;       background: rgba($it-color, 0.1); }
-      &.dept-finance { color: $finance-color;   background: rgba($finance-color, 0.1); }
-      &.dept-hr      { color: $hr-color;        background: rgba($hr-color, 0.1); }
-    }
+  // ── Card text ─────────────────────────────────────────────
+  .emp-name {
+    @include fluid-steps(font-size, (14px, 15px, 17px));
+    line-height: var(--leading-snug);
+  }
+
+  .emp-title {
+    @include fluid-steps(font-size, (12px, 13px, 15px));
+  }
+
+  // ── Department badge ──────────────────────────────────────
+  .dept-badge {
+    display: inline-block;
+    background: rgba(18, 155, 130, 0.02);
+    border: 1px solid rgba(18, 155, 130, 0.1);
+    color: var(--color-teal);
+    @include fluid-steps(font-size, (11px, 12px, 13px));
+    @include fluid-steps(padding-block, (4px, 4px, 5px));
+    padding-inline: 12px;
+    white-space: nowrap;
+    @include fluid-steps(border-radius, (32px, 42px, 52px));
   }
 }

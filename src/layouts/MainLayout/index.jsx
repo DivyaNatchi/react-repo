@@ -14,12 +14,23 @@ export default function MainLayout({ activePage, onNavigate, children, rightSide
 
   return (
     <div className="app-root">
-      <Header navOpen={navOpen} onMenuToggle={() => setNavOpen(o => !o)} />
+      {/* <Header navOpen={navOpen} onMenuToggle={() => setNavOpen(o => !o)} /> */}
 
       <section className="banner">
-        <div className="banner-inner d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-3 gap-lg-4">
+        <div className="banner-inner d-flex flex-wrap align-items-center gap-2 gap-lg-3">
 
-          <div className="d-flex align-items-center gap-2 flex-shrink-0 justify-content-center justify-content-lg-start">
+          <div className="d-flex align-items-center gap-2 w-100 w-lg-auto flex-shrink-0">
+            <button
+              className="hamburger flex-shrink-0"
+              onClick={() => setNavOpen(o => !o)}
+              aria-label="Toggle navigation"
+              aria-expanded={navOpen}
+              aria-controls="aside-nav"
+            >
+              <span />
+              <span />
+              <span />
+            </button>
             <img src={quoteIcon} alt="" aria-hidden="true" />
             <span className="section-label">From the words of the CEO</span>
           </div>
@@ -46,7 +57,7 @@ export default function MainLayout({ activePage, onNavigate, children, rightSide
         )}
 
         <div className="page-scroll">
-          <div className="content-columns">
+          <div className="content-columns d-flex flex-column flex-xl-row">
             <main className="main-content" id="main-content">
               {children}
             </main>
