@@ -17,9 +17,9 @@ export default function MainLayout({ activePage, onNavigate, children, rightSide
       {/* <Header navOpen={navOpen} onMenuToggle={() => setNavOpen(o => !o)} /> */}
 
       <section className="banner">
-        <div className="banner-inner d-flex flex-wrap align-items-center gap-2 gap-lg-3">
+        <div className="banner-inner d-flex flex-wrap flex-md-nowrap align-items-center gap-2 gap-lg-3">
 
-          <div className="d-flex align-items-center gap-2 w-100 w-lg-auto flex-shrink-0">
+          <div className="d-flex align-items-center gap-2 flex-shrink-0">
             <button
               className="hamburger flex-shrink-0"
               onClick={() => setNavOpen(o => !o)}
