@@ -91,13 +91,11 @@
 
       .name {
         @include fluid-steps(font-size, (16px, 18px, 20px));
-        color: var(--color-text-dark);
       }
 
       ul.staff-info {
         li {
           @include fluid-steps(font-size, (12px, 13px, 14px));
-          color: var(--color-text-dark);
           position: relative;
 
           &::before {

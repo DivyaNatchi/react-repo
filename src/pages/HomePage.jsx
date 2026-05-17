@@ -8,7 +8,7 @@ import TrainingAndDevelopmentSection from '../components/TrainingAndDevelopmentS
 import MicrosoftToolsSection from '../components/MicrosoftToolsSection';
 import DiscountsAndPromotionsSection from '../components/DiscountsAndPromotionsSection';
 
-export default function HomePage() {
+export default function HomePage({ onNavigate }) {
   return (
     <div className="d-flex flex-column gap-3">
       <WelcomeSection />
@@ -34,7 +34,7 @@ export default function HomePage() {
 
       <div className="row g-3 align-items-stretch">
         <div className="col-12 col-lg-3">
-          <TrainingAndDevelopmentSection />
+          <TrainingAndDevelopmentSection onNavigate={onNavigate} />
         </div>
         <div className="col-12 col-lg-9">
           <MicrosoftToolsSection />

@@ -36,8 +36,8 @@ export default function StaffDirectory() {
             <SwiperSlide>
               <div className="staff-block">
                 <img className="staff-img mx-auto d-block" src={Staff1} alt="" />
-                <div className="name fw-bold mt-2">Dr. Ahmed Mohammed</div>
-                <ul className='list-inline d-flex flex-wrap staff-info'>
+                <div className="name fw-bold mt-2 text-charcoal">Dr. Ahmed Mohammed</div>
+                <ul className='list-inline d-flex flex-wrap staff-info text-dim'>
                   <li>Chief Information Officer</li>
                   <li>Information Technology</li>
                 </ul>
@@ -46,8 +46,8 @@ export default function StaffDirectory() {
             <SwiperSlide>
               <div className="staff-block">
                 <img className="staff-img mx-auto d-block" src={Staff1} alt="" />
-                <div className="name fw-bold mt-2">Dr. Ahmed Mohammed</div>
-                <ul className='list-inline d-flex flex-wrap staff-info'>
+                <div className="name fw-bold mt-2 text-charcoal">Dr. Ahmed Mohammed</div>
+                <ul className='list-inline d-flex flex-wrap staff-info text-dim'>
                   <li>Chief Information Officer</li>
                   <li>Information Technology</li>
                 </ul>
@@ -56,8 +56,8 @@ export default function StaffDirectory() {
             <SwiperSlide>
               <div className="staff-block">
                 <img className="staff-img mx-auto d-block" src={Staff1} alt="" />
-                <div className="name fw-bold mt-2">Dr. Ahmed Mohammed</div>
-                <ul className='list-inline d-flex flex-wrap staff-info'>
+                <div className="name fw-bold mt-2 text-charcoal">Dr. Ahmed Mohammed</div>
+                <ul className='list-inline d-flex flex-wrap staff-info text-dim'>
                   <li>Chief Information Officer</li>
                   <li>Information Technology</li>
                 </ul>

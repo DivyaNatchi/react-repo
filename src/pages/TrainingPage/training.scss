@@ -1,74 +1,141 @@
 @layer components {
-  .toolbar-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 14px;
-    border-radius: $radius-sm;
-    font-size: $font-size-sm;
-    font-weight: 500;
-    cursor: pointer;
-    border: 1px solid $border-color;
-    background: $card-bg;
-    color: $text-dark;
-    transition: background 0.15s;
-    &:hover { background: $body-bg; }
 
-    &.btn-primary-action {
-      background: $primary;
-      color: #fff;
-      border-color: $primary;
-      &:hover { background: $primary-dark; }
+  // ── Card wrapper ──────────────────────────────────────────
+  .training-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-2xl);
+    box-shadow: 0px 0.2px 4px rgba(0, 0, 0, 0.06);
+    @include fluid-steps(padding, (20px, 24px, 30px));
+  }
+
+  // ── Toolbar buttons ───────────────────────────────────────
+  .btn-new {
+    background-color: var(--color-accent-blue);
+    color: var(--color-white);
+    border: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    @include fluid-steps(font-size, (13px, 14px, 16px));
+    @include fluid-steps(padding-block, (8px, 10px, 12px));
+    @include fluid-steps(padding-inline, (14px, 16px, 19px));
+
+    &:hover { background-color: var(--color-navy); }
+  }
+
+  .toolbar-action {
+    background: none;
+    border: none;
+    color: var(--color-text-dark);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    @include fluid-steps(font-size, (13px, 14px, 16px));
+    @include fluid-steps(padding-block, (8px, 10px, 12px));
+    @include fluid-steps(padding-inline, (14px, 16px, 19px));
+
+  }
+
+  // ── Toolbar icons (mask shorthand — Vite rewrites URL) ────
+  .toolbar-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    background-color: currentColor;
+    @include fluid-steps((width, height), (16px, 17px, 18px));
+    color: var(--color-accent-blue);
+
+    &--plus {
+      -webkit-mask: url('../../assets/images/plus-icon.svg') center / contain no-repeat;
+              mask: url('../../assets/images/plus-icon.svg') center / contain no-repeat;
+    }
+    &--upload {
+      -webkit-mask: url('../../assets/images/upload-icon.svg') center / contain no-repeat;
+              mask: url('../../assets/images/upload-icon.svg') center / contain no-repeat;
+    }
+    &--edit {
+      -webkit-mask: url('../../assets/images/edit-icon.svg') center / contain no-repeat;
+              mask: url('../../assets/images/edit-icon.svg') center / contain no-repeat;
+    }
+    &--export {
+      -webkit-mask: url('../../assets/images/document-upload-icon.svg') center / contain no-repeat;
+              mask: url('../../assets/images/document-upload-icon.svg') center / contain no-repeat;
+    }
+    &--sync {
+      -webkit-mask: url('../../assets/images/sync-icon.svg') center / contain no-repeat;
+              mask: url('../../assets/images/sync-icon.svg') center / contain no-repeat;
+    }
+    &--doc {
+      -webkit-mask: url('../../assets/images/document-icon.svg') center / contain no-repeat;
+              mask: url('../../assets/images/document-icon.svg') center / contain no-repeat;
+    }
+    &--arrow-down {
+      color: var(--color-icon-dark);
+      -webkit-mask: url('../../assets/images/arrow-down-icon.svg') center / contain no-repeat;
+              mask: url('../../assets/images/arrow-down-icon.svg') center / contain no-repeat;
     }
   }
 
-  .training-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    background: $card-bg;
-    border-radius: $radius-md;
-    overflow: hidden;
-    box-shadow: $shadow-card;
+  // btn-new icon override — placed after .toolbar-icon so it wins via cascade
+  .btn-new .toolbar-icon { color: var(--color-white); }
 
-    thead tr th {
-      padding: 10px 14px;
-      font-size: $font-size-xs;
-      font-weight: 600;
-      color: $text-muted;
-      background: $body-bg;
-      text-align: start;
-      border-bottom: 1px solid $border-color;
-      white-space: nowrap;
+  // ── Divider ───────────────────────────────────────────────
+  .training-divider {
+    border: none;
+    border-block-start: 1px solid var(--color-border);
+    margin-block: 16px 0;
+  }
+
+  // ── Table scroll wrapper ──────────────────────────────────
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  // ── Table ─────────────────────────────────────────────────
+  .training-table {
+    border-collapse: collapse;
+
+    thead tr {
+      border-block-end: 1px solid var(--color-border-muted);
+
+      th {
+        @include fluid-steps(font-size, (13px, 14px, 16px));
+        color: var(--color-text-dark);
+        text-align: start;
+        @include fluid-steps(padding-block, (12px, 14px, 16px));
+        padding-inline: 16px;
+      }
     }
 
     tbody tr {
       transition: background 0.1s;
-      &:hover { background: $body-bg; }
+
+      &:hover { background: var(--color-bg-subtle); }
 
       td {
-        padding: 11px 14px;
-        font-size: $font-size-sm;
-        color: $text-dark;
-        border-bottom: 1px solid $border-color;
+        @include fluid-steps(font-size, (13px, 14px, 16px));
+        color: var(--color-text-warm);
+        @include fluid-steps(padding-block, (10px, 12px, 14px));
+        padding-inline: 16px;
         vertical-align: middle;
-
-        .file-name-cell {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          .file-icon { font-size: 1.2rem; }
-        }
-
-        .trainer-badge {
-          background: $body-bg;
-          border: 1px solid $border-color;
-          border-radius: $radius-pill;
-          padding: 2px 10px;
-          font-size: $font-size-xs;
-          color: $text-dark;
-        }
       }
     }
+  }
+
+  // ── File type icon ────────────────────────────────────────
+  .file-type-icon {
+    @include fluid-steps((width, height), (28px, 30px, 32px));
+  }
+
+  // ── Trainer pill ──────────────────────────────────────────
+  .trainer-pill {
+    display: inline-block;
+    background: rgba(47, 88, 165, 0.04);
+    border: 1px solid rgba(47, 88, 165, 0.1);
+    padding-inline: 14px;
+    @include fluid-steps(padding-block, (3px, 3px, 4px));
+    @include fluid-steps(font-size, (13px, 14px, 16px));
+    color: var(--color-text-warm);
+    white-space: nowrap;
   }
 }

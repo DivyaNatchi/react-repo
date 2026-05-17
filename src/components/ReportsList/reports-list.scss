@@ -1,23 +1,23 @@
 @layer components {
   .simple-list {
     display: grid;
-    gap: 10px;
-    margin-top: 24px;
+    @include fluid-steps(gap, (8px, 9px, 10px));
+    margin-block-start: 24px;
   }
 
   .list-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    border: 1px solid var(--app-border);
-    border-radius: 8px;
-    padding: 16px;
-    background: var(--app-soft-bg);
+    @include fluid-steps(gap, (12px, 14px, 16px));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    @include fluid-steps(padding, (12px, 14px, 16px));
+    background: var(--color-bg-subtle);
 
     strong {
-      color: var(--app-success);
-      font-size: 0.9rem;
+      color: var(--color-success);
+      @include fluid-steps(font-size, (13px, 13px, 14px));
     }
   }
 }
